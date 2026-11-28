@@ -68,9 +68,31 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:24px}
   .roles{grid-template-columns:1fr}.arrow::after{content:'↓'}
   section{padding:40px 16px}
 }
+
+  .ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em}
+  .role i .ic,.flow i .ic{width:44px;height:44px;color:var(--c)}
 </style>
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></symbol>
+  <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 10V8M10.5 8h3M4 20h16"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="15" r="6"/><path d="M9.5 9.5L8 6l2-3h4l2 3-1.5 3.5M8 6h8"/></symbol>
+  <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0M8 8c-1-2 1-3 0-5M12 8c-1-2 1-3 0-5M16 8c-1-2 1-3 0-5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v18h17M8 17v-5M13 17V7M18 17v-8"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 21a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6 6 0 0 1 4 6"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C4 9 10 4 20 4c0 10-5 16-15 15zM4 21L14 10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></symbol>
+  <symbol id="i-chef" viewBox="0 0 24 24"><path d="M7 14a4 4 0 1 1 1-7.9 4 4 0 0 1 8 0A4 4 0 1 1 17 14v6H7zM7 17h10"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+  <symbol id="i-count" viewBox="0 0 24 24"><path d="M9 3L7 21M17 3l-2 18M4 9h17M3 15h17"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></symbol>
+</svg>
 <header>
   <a href="https://adhar0226-ship-it.github.io/NoWorries/" class="brand" aria-label="NOWORRIES Home"><span class="logo">NW</span><span class="name">NOWORRIES</span></a>
   <a href="https://adhar0226-ship-it.github.io/NoWorries/onboarding/" class="btn">Ready to Join</a>
@@ -81,11 +103,11 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:24px}
   <h1>One wedding. Three roles.<br>Zero guesswork.</h1>
   <p class="sub">Tap your role to see your steps.</p>
   <div class="roles">
-    <a class="role host" href="#host"><i>🏡</i><b>Host</b>Creates the event</a>
+    <a class="role host" href="#host"><i><svg class="ic"><use href="#i-home"/></svg></i><b>Host</b>Creates the event</a>
     <div class="arrow" aria-hidden="true"></div>
-    <a class="role guest" href="#guest"><i>💌</i><b>Guest</b>Sends the RSVP</a>
+    <a class="role guest" href="#guest"><i><svg class="ic"><use href="#i-mail"/></svg></i><b>Guest</b>Sends the RSVP</a>
     <div class="arrow" aria-hidden="true"></div>
-    <a class="role cater" href="#caterer"><i>🍽️</i><b>Caterer</b>Prepares the food</a>
+    <a class="role cater" href="#caterer"><i><svg class="ic"><use href="#i-cloche"/></svg></i><b>Caterer</b>Prepares the food</a>
   </div>
 </section>
 
@@ -93,41 +115,41 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:24px}
   <div class="keys">
     <div><small>12-character Event ID</small><div class="boxes"><span>XXXX</span>–<span>XXXX</span>–<span>XXXX</span></div></div>
     <div><small>4-digit PIN</small><div class="boxes pin"><span>•</span><span>•</span><span>•</span><span>•</span></div></div>
-    <p>🔑 The Host gets the ID and chooses the PIN. Guests and the Caterer need both to join.</p>
+    <p><svg class="ic"><use href="#i-key"/></svg> The Host gets the ID and chooses the PIN. Guests and the Caterer need both to join.</p>
   </div>
 </section>
 
 <section id="host" class="host">
   <h2><span class="tag">Host</span> journey</h2>
   <ol class="flow">
-    <li><i>👤</i><b>Sign up</b><span>Create your Host account</span></li>
-    <li><i>💍</i><b>Create event</b><span>Couple, date, venue, schedule</span></li>
-    <li><i>🍛</i><b>Set the menu</b><span>Diets, dishes, allergies</span></li>
-    <li><i>📤</i><b>Share access</b><span>Send the Event ID and PIN</span></li>
-    <li><i>📊</i><b>Track it all</b><span>Headcount, food, rooms</span></li>
+    <li><i><svg class="ic"><use href="#i-user"/></svg></i><b>Sign up</b><span>Create your Host account</span></li>
+    <li><i><svg class="ic"><use href="#i-ring"/></svg></i><b>Create event</b><span>Couple, date, venue, schedule</span></li>
+    <li><i><svg class="ic"><use href="#i-bowl"/></svg></i><b>Set the menu</b><span>Diets, dishes, allergies</span></li>
+    <li><i><svg class="ic"><use href="#i-send"/></svg></i><b>Share access</b><span>Send the Event ID and PIN</span></li>
+    <li><i><svg class="ic"><use href="#i-chart"/></svg></i><b>Track it all</b><span>Headcount, food, rooms</span></li>
   </ol>
 </section>
 
 <section id="guest" class="guest">
   <h2><span class="tag">Guest</span> journey</h2>
   <ol class="flow">
-    <li><i>👤</i><b>Sign up</b><span>One account per family</span></li>
-    <li><i>🔑</i><b>Join</b><span>Enter Event ID and PIN</span></li>
-    <li><i>💌</i><b>Open invite</b><span>Details and schedule</span></li>
-    <li><i>👨‍👩‍👧</i><b>Count heads</b><span>How many are coming</span></li>
-    <li><i>🥗</i><b>Pick food &amp; stay</b><span>Diet, allergies, rooms</span></li>
-    <li><i>✅</i><b>Confirm</b><span>Review and submit</span></li>
+    <li><i><svg class="ic"><use href="#i-user"/></svg></i><b>Sign up</b><span>One account per family</span></li>
+    <li><i><svg class="ic"><use href="#i-key"/></svg></i><b>Join</b><span>Enter Event ID and PIN</span></li>
+    <li><i><svg class="ic"><use href="#i-mail"/></svg></i><b>Open invite</b><span>Details and schedule</span></li>
+    <li><i><svg class="ic"><use href="#i-users"/></svg></i><b>Count heads</b><span>How many are coming</span></li>
+    <li><i><svg class="ic"><use href="#i-leaf"/></svg></i><b>Pick food &amp; stay</b><span>Diet, allergies, rooms</span></li>
+    <li><i><svg class="ic"><use href="#i-check"/></svg></i><b>Confirm</b><span>Review and submit</span></li>
   </ol>
 </section>
 
 <section id="caterer" class="cater">
   <h2><span class="tag">Caterer</span> journey</h2>
   <ol class="flow">
-    <li><i>👤</i><b>Sign up</b><span>Create your Caterer account</span></li>
-    <li><i>🔑</i><b>Join</b><span>Enter Event ID and PIN</span></li>
-    <li><i>📋</i><b>See totals</b><span>Plates, diets, allergies</span></li>
-    <li><i>👩‍🍳</i><b>Prepare</b><span>Plan by meal category</span></li>
-    <li><i>🟢</i><b>Mark ready</b><span>The Host sees your status</span></li>
+    <li><i><svg class="ic"><use href="#i-user"/></svg></i><b>Sign up</b><span>Create your Caterer account</span></li>
+    <li><i><svg class="ic"><use href="#i-key"/></svg></i><b>Join</b><span>Enter Event ID and PIN</span></li>
+    <li><i><svg class="ic"><use href="#i-list"/></svg></i><b>See totals</b><span>Plates, diets, allergies</span></li>
+    <li><i><svg class="ic"><use href="#i-chef"/></svg></i><b>Prepare</b><span>Plan by meal category</span></li>
+    <li><i><svg class="ic"><use href="#i-bell"/></svg></i><b>Mark ready</b><span>The Host sees your status</span></li>
   </ol>
 </section>
 
@@ -135,14 +157,14 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:24px}
   <h2>How it all connects</h2>
   <p class="sub">Updates flow from one role to the next.</p>
   <div class="loop">
-    <span class="chip">💌 Guests reply</span>➜
-    <span class="chip">🔢 Counts update</span>➜
-    <span class="chip">👩‍🍳 Caterer cooks</span>➜
-    <span class="chip">🏡 Host watches progress</span>
+    <span class="chip"><svg class="ic"><use href="#i-mail"/></svg> Guests reply</span>➜
+    <span class="chip"><svg class="ic"><use href="#i-count"/></svg> Counts update</span>➜
+    <span class="chip"><svg class="ic"><use href="#i-chef"/></svg> Caterer cooks</span>➜
+    <span class="chip"><svg class="ic"><use href="#i-home"/></svg> Host watches progress</span>
   </div>
   <div class="status"><span>Not Ready</span><span>Ready</span></div>
   <div class="lock">
-    <b>⏳ Plans change? Edit in time.</b>
+    <b><svg class="ic"><use href="#i-timer"/></svg> Plans change? Edit in time.</b>
     <div class="bar"><div class="open">Food &amp; stay edits open</div><div class="closed">Last 48 hours: locked</div></div>
     <p class="sub">Your headcount stays fixed once you confirm it.</p>
   </div>
