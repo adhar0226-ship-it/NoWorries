@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOWORRIES | QR Codes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background: #FAF7F2; color: #1E1B18;
+    min-height: 100vh; min-height: 100dvh;
+    display: flex; flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  nav { padding: 14px 20px; background: #fff; border-bottom: 1px solid #E8E2D8; }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: inherit; text-decoration: none;
+    font: 700 1.4rem 'Playfair Display', Georgia, serif; letter-spacing: .04em;
+  }
+  .logo {
+    width: 38px; height: 38px; border-radius: 6px; background: #2D68C4; color: #fff;
+    display: grid; place-items: center; font: 700 .8rem 'Plus Jakarta Sans', sans-serif;
+  }
+
+  main {
+    --w: min(270px, 56vh);
+    --x1: 82%; --x2: 148%;
+    flex: 1; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+    padding: 24px 0;
+  }
+  .carousel {
+    position: relative; width: 100%; height: calc(var(--w) * 1.4 + 32px);
+    touch-action: pan-y; user-select: none;
+  }
+
+  .card, .layer {
+    position: absolute; top: 8px; left: calc(50% - var(--w) / 2);
+    width: var(--w); height: calc(var(--w) * 1.4);
+    background: #fff; border: 1px solid #E8E2D8; border-radius: 20px;
+  }
+  .card {
+    display: flex; flex-direction: column; align-items: center;
+    padding: calc(var(--w) * .09); text-align: center;
+    box-shadow: 0 10px 28px rgba(0,0,0,.1);
+    transition: transform .45s ease, opacity .45s ease;
+  }
+  .card img { display: block; flex-shrink: 0; width: 100%; aspect-ratio: 1; object-fit: contain; pointer-events: none; }
+  .card p { margin: auto 0; font-size: 1.1rem; font-weight: 600; overflow-wrap: anywhere; }
+
+  /* stacked layers behind the active card */
+  .layer { z-index: 3; }
+  .layer:nth-child(1) { transform: translate(8px, 8px) rotate(2deg); }
+  .layer:nth-child(2) { transform: translate(15px, 15px) rotate(4deg); opacity: .7; z-index: 2; }
+
+  .controls { display: flex; gap: 20px; }
+  .controls button {
+    width: 52px; height: 52px; border-radius: 50%;
+    border: 1px solid #D4CBBD; background: #fff; color: #BF4F16;
+    font-size: 1.3rem; cursor: pointer;
+  }
+  .controls button:active { transform: scale(.94); }
+
+  @media (max-width: 600px) {
+    main { --w: min(46vw, 52vh); --x1: 58%; --x2: 98%; }
+    .card p { font-size: .95rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="brand">
+    <!-- Replace with <img> when you have the logo file -->
+    <span class="logo" aria-hidden="true">NW</span>
+    <span>NOWORRIES</span>
+  </a>
+</nav>
+
+<main id="main">
+  <div class="carousel" id="carousel" aria-roledescription="carousel">
+    <!-- DOM order matters: layer 1 is drawn nearest the active card -->
+    <div class="layers" aria-hidden="true">
+      <div class="layer"></div>
+      <div class="layer"></div>
+    </div>
+  </div>
+  <div class="controls">
+    <button type="button" id="prev" aria-label="Previous">&#8592;</button>
+    <button type="button" id="next" aria-label="Next">&#8594;</button>
+  </div>
+</main>
+
+<script>
+  // Add, remove or edit pages here
+  const pages = [
+    { img: "image.jpg", name: "Home" },
+    { img: "image.jpg", name: "Host Portal" },
+    { img: "image.jpg", name: "Guest Portal" },
+    { img: "image.jpg", name: "Caterer Portal" },
+    { img: "image.jpg", name: "Contact Us" }
+  ];
+
+  const main = document.getElementById("main");
+  const carousel = document.getElementById("carousel");
+  const cards = new Map(); // position -> card element
+  let current = 0;         // unbounded, so the loop never jumps back
+
+  function createCard(position) {
+    const page = pages[((position % pages.length) + pages.length) % pages.length];
+    const card = document.createElement("article");
+    card.className = "card";
+    const img = document.createElement("img");
+    img.src = page.img;
+    img.alt = "QR code for " + page.name;
+    const name = document.createElement("p");
+    name.textContent = page.name;
+    card.append(img, name);
+    return card;
+  }
+
+  function place(card, offset) {
+    const distance = Math.abs(offset);
+    const side = Math.sign(offset);
+    const x = ["0px", "var(--x1)", "var(--x2)", "calc(var(--x2) + 40%)"][distance];
+    card.style.transform =
+      `translateX(calc(${x} * ${side})) scale(${[1, .82, .66, .55][distance]})`;
+    card.style.opacity = [1, .75, .45, 0][distance];
+    card.style.zIndex = [4, 1, 0, -1][distance];
+    card.setAttribute("aria-hidden", offset !== 0);
+  }
+
+  // Keeps 7 cards around the active one (5 visible + 1 hidden on each side)
+  function render(step = 0) {
+    current += step;
+
+    for (const [position, card] of cards) {
+      if (Math.abs(position - current) > 3) {
+        card.remove();
+        cards.delete(position);
+      }
+    }
+
+    for (let offset = -3; offset <= 3; offset++) {
+      const position = current + offset;
+      let card = cards.get(position);
+      if (!card) {
+        card = createCard(position);
+        cards.set(position, card);
+        place(card, offset);
+        carousel.append(card);
+      } else {
+        place(card, offset);
+      }
+    }
+  }
+
+  document.getElementById("prev").addEventListener("click", () => render(-1));
+  document.getElementById("next").addEventListener("click", () => render(1));
+
+  // Touch swipe
+  let startX = null, startY = null;
+  carousel.addEventListener("touchstart", e => {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+  carousel.addEventListener("touchend", e => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) render(dx < 0 ? 1 : -1);
+    startX = null;
+  });
+  carousel.addEventListener("touchcancel", () => startX = null);
+
+  // Mouse wheel: one card per cooldown
+  const COOLDOWN = 500;
+  let lastWheel = -COOLDOWN;
+  main.addEventListener("wheel", e => {
+    if (e.ctrlKey) return; // keep browser zoom
+    e.preventDefault();
+    const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    const now = performance.now();
+    if (!delta || now - lastWheel < COOLDOWN) return;
+    lastWheel = now;
+    render(delta > 0 ? 1 : -1);
+  }, { passive: false });
+
+  render();
+</script>
+</body>
+</html>
