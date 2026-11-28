@@ -38,7 +38,7 @@
     touch-action: pan-y; user-select: none;
   }
 
-  .card, .layer {
+  .card {
     position: absolute; top: 8px; left: calc(50% - var(--w) / 2);
     width: var(--w); height: calc(var(--w) * 1.4);
     background: #fff; border: 1px solid #E8E2D8; border-radius: 20px;
@@ -51,11 +51,6 @@
   }
   .card img { display: block; flex-shrink: 0; width: 100%; aspect-ratio: 1; object-fit: contain; pointer-events: none; }
   .card p { margin: auto 0; font-size: 1.1rem; font-weight: 600; overflow-wrap: anywhere; }
-
-  /* stacked layers behind the active card */
-  .layer { z-index: 3; }
-  .layer:nth-child(1) { transform: translate(8px, 8px) rotate(2deg); }
-  .layer:nth-child(2) { transform: translate(15px, 15px) rotate(4deg); opacity: .7; z-index: 2; }
 
   .controls { display: flex; gap: 20px; }
   .controls button {
@@ -74,8 +69,7 @@
 <body>
 
 <nav>
-  <a href="#" class="brand">
-    <!-- Replace with <img> when you have the logo file -->
+  <a href="https://adhar0226-ship-it.github.io/NoWorries/" class="brand">
     <span class="logo" aria-hidden="true">NW</span>
     <span>NOWORRIES</span>
   </a>
@@ -83,11 +77,6 @@
 
 <main id="main">
   <div class="carousel" id="carousel" aria-roledescription="carousel">
-    <!-- DOM order matters: layer 1 is drawn nearest the active card -->
-    <div class="layers" aria-hidden="true">
-      <div class="layer"></div>
-      <div class="layer"></div>
-    </div>
   </div>
   <div class="controls">
     <button type="button" id="prev" aria-label="Previous">&#8592;</button>
@@ -98,11 +87,12 @@
 <script>
   // Add, remove or edit pages here
   const pages = [
-    { img: "image.jpg", name: "Home" },
-    { img: "image.jpg", name: "Host Portal" },
-    { img: "image.jpg", name: "Guest Portal" },
-    { img: "image.jpg", name: "Caterer Portal" },
-    { img: "image.jpg", name: "Contact Us" }
+    { img: "https://adhar0226-ship-it.github.io/NoWorries/assets/qr-codes/qr-code-landing_page.svg", name: "Home" },
+    { img: "https://adhar0226-ship-it.github.io/NoWorries/assets/qr-codes/qr-code-host.svg", name: "Host Portal" },
+    { img: "https://adhar0226-ship-it.github.io/NoWorries/assets/qr-codes/qr-code-guest.svg", name: "Guest Portal" },
+    { img: "https://adhar0226-ship-it.github.io/NoWorries/assets/qr-codes/qr-code-caterer.svg", name: "Caterer Portal" },
+    { img: "https://adhar0226-ship-it.github.io/NoWorries/assets/qr-codes/qr-code-onboarding.svg", name: "Onboarding" },
+    { img: "https://adhar0226-ship-it.github.io/NoWorries/assets/qr-codes/qr-code-contact.svg", name: "Contact Us" }
   ];
 
   const main = document.getElementById("main");
