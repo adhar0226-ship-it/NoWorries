@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Page Not Found — NOWORRIES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FAF7F2;
+      --color-charcoal: #1E1B18;
+      --color-text-muted: #5F5953;
+      --color-rust: #BF4F16;
+      --color-rust-hover: #A54211;
+      --color-border-warm: #D4CBBD;
+      --color-accent-blue: #2D68C4;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius-sm: 6px;
+      --nav-height: 76px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-cream);
+      color: var(--color-charcoal);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .site-header {
+      height: var(--nav-height);
+      flex-shrink: 0;
+      border-bottom: 1px solid rgba(212, 203, 189, 0.35);
+    }
+
+    .nav-container {
+      max-width: 1360px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 12px; }
+
+    .logo-placeholder-box {
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      background: var(--color-accent-blue);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.8rem;
+      box-shadow: 0 3px 8px rgba(45, 104, 196, 0.25);
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .error-code {
+      font-family: var(--font-display);
+      font-size: clamp(6rem, 22vw, 11rem);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--color-rust);
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      line-height: 1.2;
+      margin: 12px 0 14px;
+    }
+
+    .error-text {
+      max-width: 460px;
+      color: var(--color-text-muted);
+      font-size: 1.05rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 11px 28px;
+      border: 1.5px solid transparent;
+      border-radius: var(--radius-sm);
+      font: 600 0.95rem var(--font-body);
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn[hidden] { display: none; }
+
+    .btn-rust { background: var(--color-rust); color: #FFFFFF; }
+    .btn-rust:hover { background: var(--color-rust-hover); }
+
+    .btn-outline-warm {
+      background: #FFFFFF;
+      color: var(--color-charcoal);
+      border-color: var(--color-border-warm);
+    }
+    .btn-outline-warm:hover { border-color: var(--color-rust); color: var(--color-rust); }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--color-accent-blue);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 768px) {
+      :root { --nav-height: 68px; }
+      .nav-container { padding: 0 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .actions { flex-direction: column; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="#" class="brand-group" aria-label="NOWORRIES">
+        <!-- Replace with: <img src="" alt="" width="38" height="38"> -->
+        <span class="logo-placeholder-box" aria-hidden="true">NW</span>
+        <span class="brand-name">NOWORRIES</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <p class="error-code">404</p>
+    <h1>Page Not Found</h1>
+    <p class="error-text">Sorry, we couldn’t find the page you requested. It may have been moved, or the address may be incorrect.</p>
+
+    <div class="actions">
+      <!-- Main website URL -->
+      <a href="../" class="btn btn-rust">Back to Home</a>
+      <button type="button" class="btn btn-outline-warm" id="goBackBtn" hidden>Go Back</button>
+    </div>
+  </main>
+
+  <script>
+    // Offer "Go Back" only when there is history to return to
+    const goBackBtn = document.getElementById('goBackBtn');
+    if (window.history.length > 1) {
+      goBackBtn.hidden = false;
+      goBackBtn.addEventListener('click', () => window.history.back());
+    }
+  </script>
+</body>
+</html>
