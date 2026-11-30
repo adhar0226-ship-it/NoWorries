@@ -228,6 +228,20 @@ h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-.01em;l
   .dial-panel{justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.status.notready i{animation:none}}
+/* Brand navigation & portal label */
+.brandlink{display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.blogo{width:32px;height:32px;object-fit:contain}
+.side a.brand-word{display:block}
+.auth-art a.brand-word{align-self:flex-start;position:relative;z-index:1}
+.auth-art a.brandlink{display:inline-flex}
+.mbrand{display:none}
+@media (max-width:900px){
+  .mbrand{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;background:var(--paper);border-bottom:1px solid var(--line)}
+  .mbrand .brandlink{font-family:var(--font-display);font-weight:700;font-size:1.15rem;letter-spacing:.08em}
+  .ptag{font-size:.82rem;font-weight:600;color:var(--rust);white-space:nowrap}
+  .auth{grid-template-rows:auto 1fr}
+}
+.idbox .btn-secondary{color:var(--text)}
 </style>
 </head>
 <body>
@@ -236,6 +250,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-.01em;l
 <div id="modalRoot"></div>
 <script>
 const api_url = "https://noworries-backend-70ij.onrender.com";
+
 (function(){
 'use strict';
 
@@ -244,6 +259,9 @@ const REQUEST_TIMEOUT_MS = 15000;
 const FIREBASE_VER = '10.12.2';
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const LOGO = 'https://adhar0226-ship-it.github.io/NoWorries/assets/logo/NoWorries.png';
+const brandHtml = cls => `<a class="${cls}" href="#" aria-label="NOWORRIES home"><img class="blogo" src="${LOGO}" alt="">NOWORRIES</a>`;
+const mbrandHtml = `<div class="mbrand">${brandHtml('brandlink')}<span class="ptag">Caterer Portal</span></div>`;
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const enc = encodeURIComponent;
 const isNum = v => v !== null && v !== undefined && v !== '' && !isNaN(Number(v));
@@ -498,7 +516,7 @@ function renderAuth(mode, prefillEmail=''){
       <div class="auth-links"><button data-action="auth-mode" data-mode="login">Back to sign in</button></div>`;
   }
   const tabs = (mode === 'forgot' || mode === 'registered') ? '' : `<div class="auth-tabs" role="tablist"><button class="auth-tab ${mode==='login'?'active':''}" data-action="auth-mode" data-mode="login">Sign in</button><button class="auth-tab ${mode==='register'?'active':''}" data-action="auth-mode" data-mode="register">Create account</button></div>`;
-  app.innerHTML = `<div class="auth"><aside class="auth-art"><div class="brand-word">NOWORRIES</div>
+  app.innerHTML = `<div class="auth">${mbrandHtml}<aside class="auth-art">${brandHtml('brand-word brandlink')}
     <div><h2>Know exactly what to cook, and tell the host when it is ready.</h2><p>The caterer portal for Indian weddings: live dietary counts, allergy requirements and a preparation board the host can watch.</p></div>
     <p style="font-size:.9rem">Caterer Portal</p></aside><section class="auth-panel"><div class="auth-card">${tabs}${form}</div></section></div>`;
   const first = $('.input', app); if(first) first.focus();
@@ -513,11 +531,11 @@ const validPhone = v => /^\+?[0-9\s\-()]{8,18}$/.test(v) && v.replace(/\D/g,'').
 const strongPw = v => v.length >= 8 && /[a-z]/.test(v) && /[A-Z]/.test(v) && /[0-9]/.test(v);
 function firebaseAuthMessage(e){
   switch(e && e.code){
-    case 'auth/invalid-credential': case 'auth/wrong-password': case 'auth/user-not-found': case 'auth/invalid-email': return 'Incorrect email or password.';
+    case 'auth/invalid-credential': case 'auth/invalid-login-credentials': case 'auth/wrong-password': case 'auth/user-not-found': case 'auth/invalid-email': return 'Incorrect email or password.';
     case 'auth/too-many-requests': return 'Too many attempts. Please wait a few minutes and try again.';
     case 'auth/user-disabled': return 'This account has been disabled.';
     case 'auth/network-request-failed': return navigator.onLine ? 'Could not reach the authentication service. Try again shortly.' : 'You appear to be offline.';
-    default: return 'Sign in failed. Please try again.';
+    default: return 'Sign in failed. Please try again.' + (e && e.code ? ' (' + e.code + ')' : '');
   }
 }
 const forms = {
@@ -575,11 +593,11 @@ const NAV = [
 ];
 function enterApp(){
   app.innerHTML = `<div class="shell">
-    <aside class="side"><div class="brand-word">NOWORRIES</div><div class="portal">Caterer Portal</div>
+    <aside class="side"><a class="brand-word" href="#">NOWORRIES</a><div class="portal">Caterer Portal</div>
       <nav class="nav" aria-label="Main">${NAV.map(n => `<a class="nav-link" href="#/${n.id}" data-nav="${n.id}">${icon(n.icon)}<span>${esc(n.label)}</span></a>`).join('')}</nav>
       <div class="side-foot"><div class="who"><b id="whoName">${esc(state.caterer.businessName)}</b><span>Caterer ID ${esc(state.caterer.catererId)}</span></div>
       <button class="signout" data-action="logout">${icon('logout')}<span>Sign out</span></button></div></aside>
-    <div class="main"><header class="top"><h1 id="pageTitle">Dashboard</h1><div class="live" id="live"><i></i><span></span></div></header>
+    <div class="main">${mbrandHtml}<header class="top"><h1 id="pageTitle">Dashboard</h1><div class="live" id="live"><i></i><span></span></div></header>
       <main id="view" tabindex="-1"></main></div>
     <nav class="bottom" aria-label="Primary">${NAV.map(n => `<a class="bn" href="#/${n.id}" data-nav="${n.id}">${icon(n.icon)}${esc(n.short)}</a>`).join('')}</nav></div>`;
   if(!location.hash || location.hash === '#') location.hash = '#/home';
