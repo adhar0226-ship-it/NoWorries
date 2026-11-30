@@ -155,6 +155,23 @@ dialog .in>*{max-width:100%}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff8ef;padding:.8rem 1.2rem;border-radius:6px;z-index:60;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .toast.bad{background:var(--err)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* brand navigation, portal label, icon nav */
+.brandlink{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;color:var(--ink);text-decoration:none;font:600 1.15rem var(--serif);letter-spacing:.06em}
+.brandlink img{width:32px;height:32px;object-fit:contain}
+.auth-hero a.brand{align-self:flex-start;color:inherit;text-decoration:none}
+.portal-tag{font-size:.85rem;font-weight:600;white-space:nowrap}
+.mtop{display:flex;align-items:center;gap:.6rem;padding:.6rem 1.25rem;border-bottom:1.5px solid var(--line)}
+.mtop .mprof{margin-left:auto;width:44px;height:44px;flex:none;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:50%;color:var(--pine)}
+.gi svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav a .lbl,.nav a.brandlink{display:none}
+.ehead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.4rem 1.25rem}
+.story .ehead,.story .ehead .brandlink{color:var(--paper)}
+.rsvp .ehead{padding:0 0 .6rem}
+@media(min-width:860px){
+  .mtop,.auth-hero .portal-tag,.ehead .portal-tag,.nav a .gi{display:none}
+  .nav a .lbl{display:inline}
+  .nav a.brandlink{display:inline-flex;color:var(--ink);padding:0;margin:0 1rem 0 0}
+}
 </style>
 </head>
 <body>
@@ -162,7 +179,44 @@ dialog .in>*{max-width:100%}
 <div id="live" class="sr" aria-live="polite" style="position:absolute;left:-9999px"></div>
 
 <script type="module">
-const api_url = "https://noworries-backend-70ij.onrender.com";
+/* =====================================================================
+   NOWORRIES Guest Portal
+   ---------------------------------------------------------------------
+   Backend contracts this portal expects (none were provided, so these are
+   REQUIRED endpoints — confirm/implement them on the Render backend).
+   All except /health and /api/public/firebase-config and
+   /api/guest/register require "Authorization: Bearer <Firebase ID token>"
+   and must be authorised server-side (role = guest, ownership checks).
+
+   GET  /health
+   GET  /api/public/firebase-config   -> { apiKey, authDomain, projectId, appId }   (Web SDK config;
+                                         needed so ONLY api_url must be set here)
+   POST /api/guest/register           { name, address, phone, email, password }
+                                       -> 201 { guestId }  (creates Firebase user, global email
+                                          uniqueness, guest role, permanent Guest ID; 409 if email exists)
+   GET  /api/guest/me                 -> { guest:{ guestId, name, address, phone, email } }
+                                       (401 bad token, 403 non-guest role)
+   GET  /api/guest/events             -> { events:[{ eventId, brideName, groomName, date, venue,
+                                          photoUrl, attendanceStatus:"confirmed"|"pending", timeZone }] }
+   POST /api/guest/events/join        { eventId:"XXXX-XXXX-XXXX", pin:"1234" } -> { event } (409 duplicate)
+   GET  /api/guest/events/:eventId    -> { event, submission|null }
+        event: { hostName, bride:{name,photoUrl}, groom:{name,photoUrl}, message, venue, date,
+                 timeZone, dressCode, accommodation:{ instructions }|null, timeline:[{title,date,time,description}],
+                 limits:{ maxAttendance },
+                 diet:{ categories:[{key,label,description}],
+                        meals:[{key,label,options:[{key,label}]}],
+                        allergies:[{key,label}],
+                        kitchen:{ strictVegetarianSeparation, allergenSafePreparation } },
+                 permissions:{ canSubmit, canEditFood, canEditAccommodation },   <- computed by SERVER
+                 foodEditDeadline (ISO, 48h before event, event-local) }
+        submission: { attendance, diet:{[catKey]:n}, meals:{[optKey]:n}, allergies:{[key]:n},
+                      allergyNotes, accommodation:{required,count}, submittedAt, updatedAt }
+   POST /api/guest/events/:eventId/submission   first confirmation (atomic, idempotent per guest)
+   PUT  /api/guest/events/:eventId/submission   edits (server keeps attendance fixed, enforces deadline)
+        body: { attendance, diet, meals, allergies, allergyNotes, accommodation }
+   Live updates: the portal re-fetches the event every 60s while open (no private data of other guests).
+   ===================================================================== */
+const api_url = "https://your-backend.onrender.com";
 
 /* ---------- tiny DOM helpers (textContent only -> no XSS) ---------- */
 function h(tag, props, ...kids){
@@ -180,6 +234,18 @@ function h(tag, props, ...kids){
   return el;
 }
 const root = document.getElementById('app');
+const LOGO='https://adhar0226-ship-it.github.io/NoWorries/assets/logo/NoWorries.png';
+const brand=()=>h('a',{class:'brandlink',href:'#','aria-label':'NOWORRIES home'},h('img',{src:LOGO,alt:''}),h('span',{},'NOWORRIES'));
+const GI={
+  home:'<path d="M4 21V11a8 8 0 0 1 16 0v10z"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/>',
+  join:'<path d="M3 9l9-6 9 6v11H3z"/><path d="M3 9l9 6 9-6"/>',
+  profile:'<circle cx="12" cy="9" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>'
+};
+function gicon(n){ const s=h('span',{class:'gi','aria-hidden':'true'}); s.innerHTML=`<svg viewBox="0 0 24 24">${GI[n]}</svg>`; return s; }
+function eventHead(onBrand){
+  const b=brand(); if(onBrand) b.addEventListener('click',onBrand);
+  return h('header',{class:'ehead'},b,h('span',{class:'portal-tag'},'Guest Portal'));
+}
 const safeUrl = u => { try{ const x=new URL(u); return x.protocol==='https:'?x.href:''; }catch{ return ''; } };
 const announce = t => { document.getElementById('live').textContent=t; };
 function toast(msg,bad){ const t=h('div',{class:'toast'+(bad?' bad':''),role:'status'},msg); document.body.append(t); setTimeout(()=>t.remove(),4200); }
@@ -303,7 +369,7 @@ function offlineView(){
 /* ---- auth ---- */
 function authView(){
   const reg=S.authTab==='register';
-  const hero=h('div',{class:'auth-hero'},h('div',{class:'brand'},'NOWORRIES'),
+  const hero=h('div',{class:'auth-hero'},h('a',{class:'brand',href:'#'},'NOWORRIES'),h('span',{class:'portal-tag'},'Guest Portal'),
     h('div',{},h('h1',{},'Your invitation,',h('br'),'all in one place.'),h('p',{style:'margin-top:.75rem'},'Join a wedding, tell the hosts who is coming and what your family needs at the table.')));
   const msg=S.authMsg&&h('div',{class:'alert bad',role:'alert'},S.authMsg);
   const tabs=h('div',{class:'tabs',role:'tablist'},
@@ -384,13 +450,11 @@ function confirmBox(title,text,okLabel,onOk){
 /* ---- app shell ---- */
 function appView(){
   if(S.page==='event') return eventView();
-  const nav=h('nav',{class:'nav','aria-label':'Main'},
-    h('a',{href:'#/home','aria-current':S.page==='home'?'page':null},'Home'),
-    h('a',{href:'#/join','aria-current':S.page==='join'?'page':null},'Join'),
-    h('span',{class:'spacer'}),
-    h('a',{class:'profile',href:'#/profile','aria-current':S.page==='profile'?'page':null},'Profile'));
+  const link=(page,label,cls)=>h('a',{class:cls,href:'#/'+page,'aria-label':label,'aria-current':S.page===page?'page':null},gicon(page),h('span',{class:'lbl'},label));
+  const nav=h('nav',{class:'nav','aria-label':'Main'},brand(),link('home','Home'),link('join','Join'),h('span',{class:'spacer'}),link('profile','Profile','profile'));
+  const top=h('header',{class:'mtop'},brand(),h('span',{class:'portal-tag'},'Guest Portal'),h('a',{class:'mprof',href:'#/profile','aria-label':'Profile'},gicon('profile')));
   const page=S.page==='join'?joinView():S.page==='profile'?profileView():homeView();
-  return h('div',{class:'shell'},nav,h('main',{class:'page'},page));
+  return h('div',{class:'shell'},nav,top,h('main',{class:'page'},page));
 }
 function homeView(){
   const g=S.guest, evs=(S.events||[]).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
@@ -415,7 +479,35 @@ function profileView(){
   const g=S.guest;
   return h('div',{class:'stack'},h('h1',{},'Profile'),
     h('dl',{class:'kv'},h('dt',{},'Head of family'),h('dd',{},g.name),h('dt',{},'Guest ID'),h('dd',{},g.guestId),h('dt',{},'Email'),h('dd',{},g.email),h('dt',{},'Phone'),h('dd',{},g.phone),h('dt',{},'Address'),h('dd',{},g.address)),
+    h('div',{class:'row'},
+      h('button',{class:'btn',onclick:editProfile},'Edit profile'),
+      h('button',{class:'btn ghost',onclick:async e=>{
+        const b=e.currentTarget; b.disabled=true;
+        try{ await fb.A.sendPasswordResetEmail(fb.auth,g.email); toast('Reset link sent to '+g.email+'.'); }
+        catch{ toast('Could not send the reset link. Please try again.',true); }
+        b.disabled=false;
+      }},'Reset password')),
     h('button',{class:'btn ghost',onclick:()=>confirmBox('Log out?','You’ll need to log in again to see your weddings. Your saved responses are kept.','Log out',logout)},'Log out'));
+}
+function editProfile(){
+  const g=S.guest;
+  const f=h('form',{class:'stack',novalidate:true,style:'width:100%'},h('h3',{},'Edit profile'),
+    field('ename','Head of family','text',{max:100,value:g.name}),
+    field('eaddress','Address','text',{area:true,max:300,value:g.address}),
+    field('ephone','Phone number','tel',{im:'tel',max:20,value:g.phone}),
+    h('div',{class:'row'},h('button',{class:'btn',type:'submit'},'Save changes'),h('button',{class:'btn ghost',type:'button',onclick:()=>d.close()},'Cancel')));
+  const d=dialog(f);
+  f.addEventListener('submit',async ev=>{
+    ev.preventDefault();
+    const v={name:f.ename.value.trim(),address:f.eaddress.value.trim(),phone:f.ephone.value.trim()};
+    let bad=setErr(f,'ename',v.name.length<2?'Enter the head of family’s name.':'');
+    bad=setErr(f,'eaddress',v.address.length<5?'Enter your address.':'')||bad;
+    bad=setErr(f,'ephone',/^\+?[0-9 ()\-]{7,18}$/.test(v.phone)?'':'Enter a valid phone number.')||bad;
+    if(bad) return;
+    const b=f.querySelector('button[type=submit]'); b.disabled=true;
+    try{ const r=await api('/api/guest/me',{method:'PATCH',body:v}); S.guest=r.guest||r; d.close(); render(); toast('Profile updated.'); }
+    catch(e){ b.disabled=false; if(e.kind==='auth'){ d.close(); return handleUser(null); } setErr(f,'ephone',e.message); }
+  });
 }
 function joinView(){
   const f=h('form',{class:'stack',novalidate:true,style:'max-width:440px'},
@@ -441,9 +533,12 @@ function joinView(){
 async function openEvent(id){
   S.ev={id,loading:true,mode:'story',chapter:0,step:0};
   render();
+  const cur=S.ev;
   try{ await loadEvent(true); }
-  catch(e){ if(e.kind==='auth') return handleUser(null); S.ev.error=e; S.ev.loading=false; }
-  startPoll(); render();
+  catch(e){ if(e.kind==='auth') return handleUser(null); cur.error=e; cur.loading=false; }
+  if(S.ev!==cur) return;
+  if(!cur.error) startPoll();
+  render();
 }
 async function loadEvent(initial){
   const ev=S.ev; const r=await api('/api/guest/events/'+encodeURIComponent(ev.id));
@@ -490,6 +585,7 @@ function storyView(){
   else stage=responseChapter();
   const last=ev.chapter===list.length-1;
   return h('div',{class:'story'},
+    eventHead(),
     h('div',{class:'top'},h('a',{class:'btn lghost',href:'#/home',style:'min-height:44px'},'← Dashboard'),h('span',{class:'small',style:'color:#d4b878'},(ev.chapter+1)+' / '+list.length)),
     h('div',{class:'stage',key},stage,
       key==='response'?null:null),
@@ -654,7 +750,9 @@ function wizardView(){
   const footer=h('div',{class:'foot'},
     h('button',{class:'btn ghost',onclick:()=>{ if(ev.step===(editing?1:0)||ev.step===0) leaveWizard(); else go(-1); }},ev.step===(editing?1:0)?'Cancel':'Back'),
     h('button',{class:'btn',disabled:!canNext||ev.submitting||(key==='review'&&editing&&!dirty),onclick:()=>{ if(key==='review') submit(); else go(1); }},nextLabel));
-  return h('div',{},h('div',{class:'rsvp'},h('div',{class:'rhead'},h('span',{class:'muted'},'Step '+(ev.step+1)+' of '+steps.length),h('span',{class:'muted'},d.bride.name+' & '+d.groom.name)),
+  return h('div',{},h('div',{class:'rsvp'},eventHead(e=>{
+    if(dirtyFn()){ e.preventDefault(); confirmBox('Discard your changes?','Nothing has been saved yet.','Discard',()=>{ location.hash=''; }); }
+  }),h('div',{class:'rhead'},h('span',{class:'muted'},'Step '+(ev.step+1)+' of '+steps.length),h('span',{class:'muted'},d.bride.name+' & '+d.groom.name)),
     h('div',{class:'bar'},h('i',{style:'width:'+((ev.step+1)/steps.length*100)+'%'})),body),footer);
 }
 function kitchenNote(allergy){
