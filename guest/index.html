@@ -385,7 +385,7 @@ function registerForm(){
     bad=setErr(f,'confirm',f.confirm.value!==v.password?'Passwords do not match.':'')||bad;
     if(bad) return;
     const b=f.querySelector('button[type=submit]'); b.disabled=true; b.textContent='Creating account…'; S.authMsg=null;
-    try{ await api('/api/guest/register',{method:'POST',body:v,auth:false}); }
+    try{ await api('/api/auth/guest/register',{method:'POST',body:v,auth:false}); }
     catch(e){ b.disabled=false; b.textContent='Create account'; S.authMsg=e.status===409?'An account with this email already exists. Please log in instead.':e.message; return render(); }
     try{ await fb.A.signInWithEmailAndPassword(fb.auth,v.email,v.password); }
     catch(e){ S.authTab='login'; S.authMsg='Your account was created. Please log in to continue.'; render(); }
