@@ -294,6 +294,20 @@ h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-.01em;l
   .page-head .btn{width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.status.notready i{animation:none;opacity:1}}
+/* Brand navigation & portal label */
+.brandlink{display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.blogo{width:32px;height:32px;object-fit:contain}
+.side a.brand-word{display:block}
+.auth-art a.brand-word{align-self:flex-start;position:relative;z-index:1}
+.auth-art a.brandlink{display:inline-flex}
+.mbrand{display:none}
+@media (max-width:900px){
+  .mbrand{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;background:var(--paper);border-bottom:1px solid var(--line)}
+  .mbrand .brandlink{font-family:var(--font-display);font-weight:700;font-size:1.15rem;letter-spacing:.08em}
+  .ptag{font-size:.82rem;font-weight:600;color:var(--rust);white-space:nowrap}
+  .auth{grid-template-rows:auto 1fr}
+}
+.idbox .btn-secondary{color:var(--text)}
 </style>
 </head>
 <body>
@@ -307,7 +321,48 @@ h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-.01em;l
    --------------------------------------------------------------------------
    BACKEND CONFIGURATION (the only one):
    ========================================================================== */
-const api_url = "https://noworries-backend-70ij.onrender.com";
+const api_url = "https://your-render-backend.onrender.com";
+
+/* ==========================================================================
+   REQUIRED BACKEND CONTRACT  (nothing here is mocked; every call hits api_url)
+   --------------------------------------------------------------------------
+   Auth: protected calls send  Authorization: Bearer <Firebase ID token>.
+   Errors: non-2xx JSON  { "message": "..." }.
+
+   GET    /health                                   -> 2xx when alive
+   GET    /api/config/firebase                      -> public Firebase WEB config
+                                                      { apiKey, authDomain, projectId, appId, databaseURL, storageBucket, messagingSenderId }
+   POST   /api/auth/host/register   {name,email,phone,password}   (creates Firebase user, host role, permanent Host ID)
+   POST   /api/auth/host/forgot-password {email}
+   GET    /api/host/me                              -> { hostId, name, email, phone, role:"host" }  (403 for non-host accounts)
+   PATCH  /api/host/me {name,phone}                 -> updated host
+   GET    /api/host/events                          -> { events:[{id,eventCode,brideName,groomName,weddingDate,venue,...}] }
+   POST   /api/host/events                          -> { event:{id,eventCode,...} }   (server generates XXXX-XXXX-XXXX)
+   GET    /api/host/events/:id                      -> { event:{id,eventCode,brideName,groomName,bridePhotoUrl,groomPhotoUrl,venue,
+                                                       weddingDate:"YYYY-MM-DD",dressCode,guestMessage,accommodationInfo,
+                                                       timeline:[{name,date,time,description}], realtimePath } }
+   PATCH  /api/host/events/:id                      -> { event }
+   POST   /api/host/events/:id/regenerate-id        -> { eventCode }
+   PUT    /api/host/events/:id/pin {pin}            -> 2xx   (PIN stored hashed; never returned)
+   GET    /api/host/events/:id/analytics            -> { families, confirmedAttendees, pendingConfirmations?,
+                                                       diets:[{key,label,count}], allergies:[{key,label,count}],
+                                                       specialRequirements:[{label,count}],
+                                                       meals:[{category,label,items:[{name,quantity}]}],
+                                                       accommodation:{total} }
+   GET    /api/host/events/:id/guests               -> { families:[{id,familyName,status,confirmedCount,totalMembers,diets:[{label,count}]}] }
+   GET    /api/host/events/:id/accommodation        -> { total, distribution:[{label,count}], families:[{familyName,guests,details}] }
+   GET    /api/host/events/:id/food-config          -> { config:{diets:{key:bool},allergies:[{key,label,accommodated}],
+                                                       separation:"strict"|"cross_contamination_permitted",
+                                                       meals:{welcome|starters|main|accompaniments|desserts:{enabled,options:[]}}} | null }
+   PUT    /api/host/events/:id/food-config {config} -> 2xx
+   GET    /api/host/events/:id/preparation          -> { categories:[{key,label,status:"ready"|"not_ready",updatedAt?}] }
+   POST   /api/host/uploads/photo (multipart: file, kind:"bride"|"groom") -> { url, path }
+
+   Realtime: event.realtimePath is a Realtime Database path the host's Firebase token is
+   authorised (by database rules) to read. Changes only trigger a re-fetch from the REST API,
+   so the backend stays the authority for all displayed data.
+   ========================================================================== */
+
 (function(){
 'use strict';
 
@@ -322,6 +377,9 @@ const MEALS = [['welcome','Welcome refreshments'],['starters','Starters and appe
 
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const LOGO = 'https://adhar0226-ship-it.github.io/NoWorries/assets/logo/NoWorries.png';
+const brandHtml = cls => `<a class="${cls}" href="#" aria-label="NOWORRIES home"><img class="blogo" src="${LOGO}" alt="">NOWORRIES</a>`;
+const mbrandHtml = `<div class="mbrand">${brandHtml('brandlink')}<span class="ptag">Host Portal</span></div>`;
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const enc = encodeURIComponent;
 const safeUrl = u => { try { const x = new URL(u); return x.protocol === 'https:' ? x.href : ''; } catch { return ''; } };
@@ -538,7 +596,9 @@ async function boot(){
   try {
     const res = await rawFetch('/health', { method: 'GET', cache: 'no-store' });
     if(res.status >= 500) throw new ApiError('server', 'Health check failed.', res.status);
+    const wasReady = firebaseReady;
     await initFirebase();
+    if(wasReady){ const u = state.fb.auth.currentUser; if(u) onAuthChanged(u); else renderAuth(state.authMode); }
   } catch(e){
     showConnection(e instanceof ApiError ? e : new ApiError('unreachable', 'Connection failed.'));
   }
@@ -625,7 +685,7 @@ function renderAuth(mode){
   const tabs = mode === 'forgot' ? '' : `<div class="auth-tabs" role="tablist">
     <button class="auth-tab ${mode==='login'?'active':''}" data-action="auth-mode" data-mode="login">Sign in</button>
     <button class="auth-tab ${mode==='register'?'active':''}" data-action="auth-mode" data-mode="register">Create account</button></div>`;
-  app.innerHTML = `<div class="auth"><aside class="auth-art"><div class="brand-word">NOWORRIES</div>
+  app.innerHTML = `<div class="auth">${mbrandHtml}<aside class="auth-art"><a class="brand-word" href="#">NOWORRIES</a>
     <div><h2>Every guest, every meal, every moment — in one place.</h2><p>The host portal for Indian weddings: manage your events, track attendance, plan the menu and watch the kitchen prepare.</p></div>
     <p style="font-size:.9rem">Host Portal</p></aside>
     <section class="auth-panel"><div class="auth-card">${tabs}${form}</div></section></div>`;
@@ -640,11 +700,11 @@ const validEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 const validPhone = v => /^\+?[0-9\s\-()]{8,18}$/.test(v) && v.replace(/\D/g,'').length >= 8 && v.replace(/\D/g,'').length <= 15;
 function firebaseAuthMessage(e){
   switch(e && e.code){
-    case 'auth/invalid-credential': case 'auth/wrong-password': case 'auth/user-not-found': case 'auth/invalid-email': return 'Incorrect email or password.';
+    case 'auth/invalid-credential': case 'auth/invalid-login-credentials': case 'auth/wrong-password': case 'auth/user-not-found': case 'auth/invalid-email': return 'Incorrect email or password.';
     case 'auth/too-many-requests': return 'Too many attempts. Please wait a few minutes and try again.';
     case 'auth/user-disabled': return 'This account has been disabled.';
     case 'auth/network-request-failed': return navigator.onLine ? 'Could not reach the authentication service. Try again shortly.' : 'You appear to be offline.';
-    default: return 'Sign in failed. Please try again.';
+    default: return 'Sign in failed. Please try again.' + (e && e.code ? ' (' + e.code + ')' : '');
   }
 }
 const forms = {
@@ -718,11 +778,11 @@ const SCOPED = ['guests','food','accommodation','caterer'];
 function enterApp(){
   try { state.selectedEventId = sessionStorage.getItem('nw_host_event'); } catch {}
   app.innerHTML = `<div class="shell">
-    <aside class="side"><div class="brand-word">NOWORRIES</div><div class="portal">Host Portal</div>
+    <aside class="side"><a class="brand-word" href="#">NOWORRIES</a><div class="portal">Host Portal</div>
       <nav class="nav" aria-label="Main">${NAV.map(n => `<a class="nav-link" href="#/${n.id}" data-nav="${n.id}">${icon(n.icon)}<span>${esc(n.label)}</span></a>`).join('')}</nav>
       <div class="side-foot"><div class="hostcard"><b>${esc(state.host.name)}</b><span>Host ID ${esc(state.host.hostId)}</span></div>
       <button class="signout" data-action="logout">${icon('logout')}<span>Sign out</span></button></div></aside>
-    <div class="main"><header class="top"><h1 id="pageTitle">Overview</h1>
+    <div class="main">${mbrandHtml}<header class="top"><h1 id="pageTitle">Overview</h1>
       <div class="top-r"><div class="live" id="live"><i></i><span></span></div><select class="select ev-select hidden" id="evSelect" aria-label="Active event"></select>
       <a class="avatar" href="#/profile" aria-label="Profile">${esc(initials(state.host.name))}</a></div></header>
       <nav class="subtabs" id="subtabs" aria-label="Event sections"></nav>
