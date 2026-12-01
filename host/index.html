@@ -338,7 +338,8 @@ const MEALS = [['welcome','Welcome refreshments'],['starters','Starters and appe
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
 const LOGO = 'https://adhar0226-ship-it.github.io/NoWorries/assets/logo/NoWorries.png';
-const brandHtml = cls => `<a class="${cls}" href="#" aria-label="NOWORRIES home"><img class="blogo" src="${LOGO}" alt="">NOWORRIES</a>`;
+const HOME = 'https://adhar0226-ship-it.github.io/NoWorries/';
+const brandHtml = cls => `<a class="${cls}" href="${HOME}" aria-label="NOWORRIES home"><img class="blogo" src="${LOGO}" alt="">NOWORRIES</a>`;
 const mbrandHtml = `<div class="mbrand">${brandHtml('brandlink')}<span class="ptag">Host Portal</span></div>`;
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const enc = encodeURIComponent;
@@ -645,7 +646,7 @@ function renderAuth(mode){
   const tabs = mode === 'forgot' ? '' : `<div class="auth-tabs" role="tablist">
     <button class="auth-tab ${mode==='login'?'active':''}" data-action="auth-mode" data-mode="login">Sign in</button>
     <button class="auth-tab ${mode==='register'?'active':''}" data-action="auth-mode" data-mode="register">Create account</button></div>`;
-  app.innerHTML = `<div class="auth">${mbrandHtml}<aside class="auth-art"><a class="brand-word" href="#">NOWORRIES</a>
+  app.innerHTML = `<div class="auth">${mbrandHtml}<aside class="auth-art"><a class="brand-word" href="https://adhar0226-ship-it.github.io/NoWorries/">NOWORRIES</a>
     <div><h2>Every guest, every meal, every moment — in one place.</h2><p>The host portal for Indian weddings: manage your events, track attendance, plan the menu and watch the kitchen prepare.</p></div>
     <p style="font-size:.9rem">Host Portal</p></aside>
     <section class="auth-panel"><div class="auth-card">${tabs}${form}</div></section></div>`;
@@ -738,7 +739,7 @@ const SCOPED = ['guests','food','accommodation','caterer'];
 function enterApp(){
   try { state.selectedEventId = sessionStorage.getItem('nw_host_event'); } catch {}
   app.innerHTML = `<div class="shell">
-    <aside class="side"><a class="brand-word" href="#">NOWORRIES</a><div class="portal">Host Portal</div>
+    <aside class="side"><a class="brand-word" href="https://adhar0226-ship-it.github.io/NoWorries/">NOWORRIES</a><div class="portal">Host Portal</div>
       <nav class="nav" aria-label="Main">${NAV.map(n => `<a class="nav-link" href="#/${n.id}" data-nav="${n.id}">${icon(n.icon)}<span>${esc(n.label)}</span></a>`).join('')}</nav>
       <div class="side-foot"><div class="hostcard"><b>${esc(state.host.name)}</b><span>Host ID ${esc(state.host.hostId)}</span></div>
       <button class="signout" data-action="logout">${icon('logout')}<span>Sign out</span></button></div></aside>
