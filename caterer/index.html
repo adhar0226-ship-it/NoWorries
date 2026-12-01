@@ -231,7 +231,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-.01em;l
 /* Brand navigation & portal label */
 .brandlink{display:inline-flex;align-items:center;gap:10px;min-height:44px}
 .blogo{width:32px;height:32px;object-fit:contain}
-.side a.brand-word{display:block}
+.side a.brand-word.brandlink{display:flex}
 .auth-art a.brand-word{align-self:flex-start;position:relative;z-index:1}
 .auth-art a.brandlink{display:inline-flex}
 .mbrand{display:none}
@@ -260,7 +260,8 @@ const FIREBASE_VER = '10.12.2';
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
 const LOGO = 'https://adhar0226-ship-it.github.io/NoWorries/assets/logo/NoWorries.png';
-const brandHtml = cls => `<a class="${cls}" href="#" aria-label="NOWORRIES home"><img class="blogo" src="${LOGO}" alt="">NOWORRIES</a>`;
+const HOME = 'https://adhar0226-ship-it.github.io/NoWorries/';
+const brandHtml = cls => `<a class="${cls}" href="${HOME}" aria-label="NOWORRIES home"><img class="blogo" src="${LOGO}" alt="">NOWORRIES</a>`;
 const mbrandHtml = `<div class="mbrand">${brandHtml('brandlink')}<span class="ptag">Caterer Portal</span></div>`;
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const enc = encodeURIComponent;
@@ -593,7 +594,7 @@ const NAV = [
 ];
 function enterApp(){
   app.innerHTML = `<div class="shell">
-    <aside class="side"><a class="brand-word" href="#">NOWORRIES</a><div class="portal">Caterer Portal</div>
+    <aside class="side">${brandHtml('brand-word brandlink')}<div class="portal">Caterer Portal</div>
       <nav class="nav" aria-label="Main">${NAV.map(n => `<a class="nav-link" href="#/${n.id}" data-nav="${n.id}">${icon(n.icon)}<span>${esc(n.label)}</span></a>`).join('')}</nav>
       <div class="side-foot"><div class="who"><b id="whoName">${esc(state.caterer.businessName)}</b><span>Caterer ID ${esc(state.caterer.catererId)}</span></div>
       <button class="signout" data-action="logout">${icon('logout')}<span>Sign out</span></button></div></aside>
