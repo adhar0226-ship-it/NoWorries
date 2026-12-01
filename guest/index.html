@@ -199,7 +199,8 @@ function h(tag, props, ...kids){
 }
 const root = document.getElementById('app');
 const LOGO='https://adhar0226-ship-it.github.io/NoWorries/assets/logo/NoWorries.png';
-const brand=()=>h('a',{class:'brandlink',href:'#','aria-label':'NOWORRIES home'},h('img',{src:LOGO,alt:''}),h('span',{},'NOWORRIES'));
+const HOME='https://adhar0226-ship-it.github.io/NoWorries/';
+const brand=()=>h('a',{class:'brandlink',href:HOME,'aria-label':'NOWORRIES home'},h('img',{src:LOGO,alt:''}),h('span',{},'NOWORRIES'));
 const GI={
   home:'<path d="M4 21V11a8 8 0 0 1 16 0v10z"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/>',
   join:'<path d="M3 9l9-6 9 6v11H3z"/><path d="M3 9l9 6 9-6"/>',
@@ -333,7 +334,7 @@ function offlineView(){
 /* ---- auth ---- */
 function authView(){
   const reg=S.authTab==='register';
-  const hero=h('div',{class:'auth-hero'},h('a',{class:'brand',href:'#'},'NOWORRIES'),h('span',{class:'portal-tag'},'Guest Portal'),
+  const hero=h('div',{class:'auth-hero'},h('a',{class:'brandlink brand',href:HOME},h('img',{src:LOGO,alt:''}),'NOWORRIES'),h('span',{class:'portal-tag'},'Guest Portal'),
     h('div',{},h('h1',{},'Your invitation,',h('br'),'all in one place.'),h('p',{style:'margin-top:.75rem'},'Join a wedding, tell the hosts who is coming and what your family needs at the table.')));
   const msg=S.authMsg&&h('div',{class:'alert bad',role:'alert'},S.authMsg);
   const tabs=h('div',{class:'tabs',role:'tablist'},
@@ -715,7 +716,7 @@ function wizardView(){
     h('button',{class:'btn ghost',onclick:()=>{ if(ev.step===(editing?1:0)||ev.step===0) leaveWizard(); else go(-1); }},ev.step===(editing?1:0)?'Cancel':'Back'),
     h('button',{class:'btn',disabled:!canNext||ev.submitting||(key==='review'&&editing&&!dirty),onclick:()=>{ if(key==='review') submit(); else go(1); }},nextLabel));
   return h('div',{},h('div',{class:'rsvp'},eventHead(e=>{
-    if(dirtyFn()){ e.preventDefault(); confirmBox('Discard your changes?','Nothing has been saved yet.','Discard',()=>{ location.hash=''; }); }
+    if(dirtyFn()){ e.preventDefault(); confirmBox('Discard your changes?','Nothing has been saved yet.','Discard',()=>{ location.href=HOME; }); }
   }),h('div',{class:'rhead'},h('span',{class:'muted'},'Step '+(ev.step+1)+' of '+steps.length),h('span',{class:'muted'},d.bride.name+' & '+d.groom.name)),
     h('div',{class:'bar'},h('i',{style:'width:'+((ev.step+1)/steps.length*100)+'%'})),body),footer);
 }
