@@ -7,249 +7,693 @@
   <meta name="description" content="NOWORRIES helps hosts, guests and caterers plan food around real RSVPs, so every wedding feeds everyone with less waste and less worry.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
   <style>
+    /* ==========================================================================
+       TOKENS (NOWORRIES Design System)
+       ========================================================================== */
     :root {
-      --cream: #FAF7F2;
-      --card: #FFFFFF;
-      --sage-pill: #E2ECE5;
-      --sage-banner: #D5E0D8;
-      --charcoal: #1E1B18;
-      --muted: #5F5953;
-      --rust: #BF4F16;
-      --rust-hover: #A54211;
-      --border: #E8E2D8;
-      --border-warm: #D4CBBD;
-      --blue: #2D68C4;
-      --display: 'Playfair Display', Georgia, serif;
-      --body: 'Plus Jakarta Sans', -apple-system, "Segoe UI", Roboto, sans-serif;
-      --nav-height: 76px;
+      --paper: #FDFDFC;
+      --mist: rgba(233, 240, 237, 0.72);
+      --ink: #10211F;
+      --muted: #52625F;
+      --peacock: #12524C;
+      --peacock-deep: #0B3532;
+      --night: #071F1D;
+      --brass: #B89660;
+      --brass-ink: #7A5D2B;
+      --champagne: #E5CFA4;
+      --line: #DCE3E0;
+      --line-strong: #BCC9C5;
+      --on-dark: #EEF3F1;
+      --on-dark-muted: #A9BDB8;
+
+      --font-display: 'Marcellus', 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      --h2: clamp(1.85rem, 1.15rem + 1.9vw, 2.75rem);
+      --section-y: clamp(64px, 8vw, 112px);
+      --gutter: clamp(20px, 4vw, 40px);
+      --radius: 4px;
+      --nav-height: 72px;
+      --max-width: 1200px;
+      --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--cream); color: var(--charcoal); font-family: var(--body); line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-    a { color: inherit; text-decoration: none; }
-    .container { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+    html { scroll-behavior: smooth; font-size: 16px; -webkit-text-size-adjust: 100%; }
+    body { background-color: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; transition: color .2s var(--ease), background-color .2s var(--ease); }
+    button { cursor: pointer; font-family: inherit; color: inherit; border: none; background: none; }
+    img { max-width: 100%; height: auto; display: block; }
+    ul, ol { list-style: none; }
+    ::selection { background: var(--champagne); color: var(--night); }
+    :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
 
-    /* Nav */
-    .site-header { position: fixed; inset: 0 0 auto 0; height: var(--nav-height); background: rgba(250,247,242,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(212,203,189,.35); z-index: 10; }
-    .nav-container { max-width: 1360px; height: 100%; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; }
+    .container { width: 100%; max-width: calc(var(--max-width) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+
+    /* ==========================================================================
+       TYPE
+       ========================================================================== */
+    .section-title, .hero-headline, .cta-banner-title, .statement-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      text-wrap: balance;
+    }
+    .section-title { font-size: var(--h2); line-height: 1.16; letter-spacing: -0.005em; margin-bottom: 18px; }
+    .section-title-center { text-align: center; }
+    .section-subtitle-rust { color: var(--brass-ink); font-size: 1.1rem; font-weight: 500; line-height: 1.45; margin-bottom: 14px; }
+    .section-desc { color: var(--muted); font-size: 1.05rem; line-height: 1.7; max-width: 56ch; text-wrap: pretty; }
+    .section-desc-center { text-align: center; margin: 0 auto; }
+    em { font-style: normal; }
+
+    /* ==========================================================================
+       BUTTONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 0 24px;
+      border: 1px solid transparent; border-radius: var(--radius);
+      font-size: .9375rem; font-weight: 600; line-height: 1; letter-spacing: .01em; white-space: nowrap;
+      transition: background-color .22s var(--ease), color .22s var(--ease), border-color .22s var(--ease), box-shadow .22s var(--ease), transform .12s var(--ease);
+    }
+    .btn:active { transform: translateY(1px) scale(.99); }
+    .btn-rust { background: var(--peacock); color: #fff; box-shadow: inset 0 0 0 0 var(--champagne); }
+    .btn-rust:hover { background: var(--peacock-deep); box-shadow: inset 0 0 0 3px var(--peacock-deep), inset 0 0 0 4px rgba(229, 207, 164, .75); }
+
+    /* ==========================================================================
+       HEADER
+       ========================================================================== */
+    .site-header {
+      position: fixed; inset: 0 0 auto 0; height: var(--nav-height);
+      background: rgba(253, 253, 252, 0.94);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      border-bottom: 1px solid transparent; z-index: 1000;
+      transition: transform .4s var(--ease), border-color .25s, box-shadow .25s;
+    }
+    .site-header.header-hidden { transform: translateY(-100%); }
+    .site-header.header-scrolled { border-bottom-color: var(--line); box-shadow: 0 10px 30px -22px rgba(7, 31, 29, .45); }
+    .nav-container { display: flex; align-items: center; justify-content: space-between; height: 100%; max-width: calc(var(--max-width) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
     .brand-group { display: flex; align-items: center; gap: 12px; }
-    .logo-box { width: 38px; height: 38px; border-radius: 6px; background: var(--blue); color: #fff; font-size: .8rem; font-weight: 700; display: grid; place-items: center; box-shadow: 0 3px 8px rgba(45,104,196,.25); }
-    .brand-name { font-family: var(--display); font-size: 1.55rem; font-weight: 700; letter-spacing: .04em; }
+    .logo-placeholder-box { width: 40px; height: 40px; border-radius: 6px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo-img { width: 40px; height: 40px; object-fit: cover; }
+    .brand-name { font-family: var(--font-display); font-size: 1.28rem; letter-spacing: .09em; line-height: 1; }
+    .btn-sign-up-nav { min-height: 40px; padding: 0 20px; border-color: var(--peacock); color: var(--peacock); }
+    .btn-sign-up-nav:hover { background: var(--peacock); color: #fff; }
 
-    /* Type */
-    h1, h2 { font-family: var(--display); line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
-    h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); }
-    h2 { font-size: clamp(2rem, 3.8vw, 3rem); margin-bottom: 18px; }
-    h3 { font-size: 1.2rem; margin-bottom: 8px; }
-    em { color: var(--rust); font-style: italic; }
-    .eyebrow { color: var(--rust); font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; margin-bottom: 14px; }
-    .lead { color: var(--muted); font-size: 1.12rem; max-width: 620px; }
-    .center { text-align: center; }
-    .center .lead { margin: 0 auto; }
-    section { padding: 100px 0; }
+    /* ==========================================================================
+       ILLUSTRATION STYLES (token colours only)
+       ========================================================================== */
+    .il-line { fill: none; stroke: var(--peacock); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .il-brass { fill: none; stroke: var(--brass); stroke-width: 1.5; stroke-linecap: round; }
+    .il-dash { fill: none; stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 4 7; }
+    .il-hair { fill: none; stroke: var(--line); stroke-width: 1.5; }
+    .il-bar { fill: none; stroke: var(--line-strong); stroke-width: 6; stroke-linecap: round; }
+    .il-card { fill: var(--paper); stroke: var(--peacock); stroke-width: 2; }
+    .il-fp { fill: var(--peacock); }
+    .il-fc { fill: var(--champagne); stroke: var(--brass); stroke-width: 1.5; }
+    .il-pot { fill: var(--champagne); stroke: var(--peacock); stroke-width: 2; stroke-linejoin: round; }
+    .il-check { fill: none; stroke: var(--champagne); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .il-star { fill: var(--brass); }
+    .il-star-c { fill: var(--champagne); }
+    .il-lotus { fill: var(--champagne); stroke: var(--brass); stroke-width: 1.5; stroke-linejoin: round; }
+    .il-band { fill: var(--champagne); fill-opacity: .55; stroke: var(--peacock); stroke-width: 2; stroke-linejoin: round; }
+    .il-plate { fill: var(--paper); stroke: var(--peacock); stroke-width: 2; }
+    .il-pending { fill: var(--paper); stroke: var(--brass); stroke-width: 1.5; stroke-dasharray: 3 3; }
+    .il-steam { fill: none; stroke: var(--brass); stroke-width: 2; stroke-linecap: round; }
+    .il-mand { fill: none; stroke: var(--champagne); stroke-width: 1.5; stroke-opacity: .6; stroke-linejoin: round; }
+    .il-mand-s { stroke-opacity: .35; }
 
-    /* Hero */
-    .hero { position: relative; padding: calc(var(--nav-height) + 90px) 0 110px; text-align: center; overflow: hidden; }
-    .hero .lead { margin: 24px auto 36px; }
-    .ring { position: absolute; border: 1.5px dashed var(--border-warm); border-radius: 50%; pointer-events: none; animation: spin 90s linear infinite; }
-    .ring::before { content: ''; position: absolute; inset: 28px; border: 1px solid var(--border); border-radius: 50%; }
-    .ring.a { width: 420px; height: 420px; top: -60px; left: -190px; }
-    .ring.b { width: 520px; height: 520px; bottom: -260px; right: -200px; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .btn { display: inline-block; padding: 13px 34px; border-radius: 6px; background: var(--rust); color: #fff; font-weight: 600; transition: background .25s, transform .25s, box-shadow .25s; }
-    .btn:hover { background: var(--rust-hover); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(191,79,22,.3); }
-    .nav-join { margin-left: auto; padding: 8px 24px; font-size: .92rem; }
+    /* ==========================================================================
+       HERO
+       ========================================================================== */
+    .hero-section { padding: calc(var(--nav-height) + clamp(24px, 4vw, 48px)) 0 clamp(40px, 5vw, 64px); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(32px, 4vw, 56px); }
+    .hero-headline { font-size: clamp(2.15rem, 1.15rem + 2.65vw, 3.6rem); line-height: 1.08; letter-spacing: -0.015em; margin-bottom: 28px; }
+    .hero-headline em { color: var(--peacock); }
+    .hero-subheadline { display: flex; align-items: center; gap: 14px; font-family: var(--font-display); font-size: clamp(1.1rem, .9rem + .6vw, 1.35rem); color: var(--brass-ink); margin-bottom: 14px; }
+    .hero-subheadline::before { content: ''; width: 40px; height: 1px; background: var(--brass); flex-shrink: 0; }
+    .hero-copy { font-size: 1.0625rem; line-height: 1.7; color: var(--muted); max-width: 44ch; margin-bottom: 32px; text-wrap: pretty; }
+    .hero-ctas .btn { min-height: 48px; padding: 0 32px; }
+    .hero-art { display: block; width: 100%; height: auto; max-height: min(600px, calc(100svh - var(--nav-height) - 120px)); min-height: 320px; margin: 0 auto; }
 
-    /* Mission statement */
-    .statement { background: var(--charcoal); color: var(--cream); text-align: center; }
-    .statement .eyebrow { color: #E9A57C; }
-    .statement p.big { font-family: var(--display); font-size: clamp(1.6rem, 3.4vw, 2.6rem); line-height: 1.4; max-width: 900px; margin: 0 auto; text-wrap: balance; }
-    .statement em { color: #E9A57C; }
+    /* ==========================================================================
+       STATEMENT (peacock-deep band)
+       ========================================================================== */
+    .statement-section { padding: var(--section-y) 0; background: var(--peacock-deep); color: var(--on-dark); }
+    .statement-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: center; gap: clamp(32px, 6vw, 96px); }
+    .statement-section .section-subtitle-rust { color: var(--champagne); margin-bottom: 22px; }
+    .statement-section .section-subtitle-rust::before { content: '✦'; margin-right: 12px; font-size: .7rem; vertical-align: middle; color: var(--brass); }
+    .statement-title { font-size: clamp(1.6rem, 1.05rem + 1.9vw, 2.65rem); line-height: 1.38; color: #fff; padding-top: 28px; border-top: 1px solid rgba(229, 207, 164, .3); }
+    .statement-title em { color: var(--champagne); }
+    .mandala { display: block; width: 100%; max-width: 340px; height: auto; margin-left: auto; }
 
-    /* Problem */
-    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
-    .pain-list { list-style: none; display: grid; gap: 16px; }
-    .pain-list li { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--rust); border-radius: 12px; padding: 22px 24px; }
-    .pain-list p, .card p, .value p, .step p { color: var(--muted); font-size: .98rem; }
+    /* ==========================================================================
+       RULED ITEMS (problem + values)
+       ========================================================================== */
+    .tailored-card { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 18px; align-content: start; padding: 28px 0 32px; border-top: 1px solid var(--line-strong); }
+    .tailored-icon-box { grid-row: span 2; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 22px 22px var(--radius) var(--radius); border: 1px solid var(--brass); color: var(--peacock); transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s; }
+    .tailored-icon-box svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .tailored-card:hover .tailored-icon-box, .coord-card:hover .tailored-icon-box { background: var(--peacock); border-color: var(--peacock); color: var(--champagne); }
+    .tailored-card-title { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; line-height: 1.3; margin-bottom: 6px; }
+    .tailored-card-desc { font-size: .9375rem; line-height: 1.6; color: var(--muted); max-width: 44ch; }
 
-    /* Roles */
-    .roles { background: linear-gradient(180deg, var(--cream), #F5F1E7); }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 52px; }
-    .card { background: var(--card); border-radius: 20px; padding: 34px 28px; box-shadow: 0 10px 30px rgba(35,25,15,.06); transition: transform .25s, box-shadow .25s; }
-    .card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(35,25,15,.1); }
-    .icon { width: 56px; height: 56px; border-radius: 50%; background: var(--sage-pill); display: grid; place-items: center; margin-bottom: 20px; }
-    .icon svg { width: 26px; height: 26px; fill: none; stroke: var(--charcoal); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    /* ==========================================================================
+       PROBLEM
+       ========================================================================== */
+    .problem-section { padding: var(--section-y) 0; }
+    .problem-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+    .problem-grid .section-title { max-width: 14ch; }
+    .problem-art { display: block; width: 100%; max-width: 380px; height: auto; margin-top: 40px; }
+    .problem-list .tailored-card:last-child { border-bottom: 1px solid var(--line-strong); }
 
-    /* Steps */
-    .steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 52px; counter-reset: step; }
-    .step { counter-increment: step; border-top: 2px dashed var(--border-warm); padding-top: 24px; }
-    .step::before { content: "0" counter(step); display: block; font-family: var(--display); font-size: 2.4rem; font-weight: 700; color: var(--rust); line-height: 1; margin-bottom: 14px; }
+    /* ==========================================================================
+       ROLES
+       ========================================================================== */
+    .roles-section { padding: var(--section-y) 0; background: var(--mist); }
+    .coordination-header { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 6vw, 96px); align-items: end; margin-bottom: clamp(40px, 5vw, 60px); }
+    .coordination-header .section-title { grid-row: span 2; margin: 0; max-width: 15ch; }
+    .coordination-header .section-desc { text-align: left; margin: 0; }
+    .coordination-cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 36px); }
+    .coord-card { display: flex; flex-direction: column; }
+    .coord-img-box { position: relative; width: 100%; aspect-ratio: 7 / 5; overflow: hidden; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); margin-bottom: 22px; }
+    .role-art { display: block; width: 100%; height: 100%; transition: transform .7s var(--ease); }
+    .coord-card:hover .role-art { transform: scale(1.035); }
+    .role-head { position: relative; display: flex; align-items: center; gap: 14px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line-strong); }
+    .role-head::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 40px; height: 2px; background: var(--brass); transition: width .5s var(--ease); }
+    .coord-card:hover .role-head::after { width: 100%; }
+    .role-head .tailored-icon-box { grid-row: auto; flex-shrink: 0; }
+    .role-title { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; letter-spacing: .08em; line-height: 1.3; }
+    .role-text { font-size: .9375rem; line-height: 1.6; color: var(--muted); }
 
-    /* Values */
-    .values { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border-warm); border: 1px solid var(--border-warm); border-radius: 20px; overflow: hidden; margin-top: 52px; }
-    .value { background: var(--card); padding: 34px; }
+    /* ==========================================================================
+       PROCESS
+       ========================================================================== */
+    .process-section { padding: var(--section-y) 0; }
+    .process-section .section-title { margin-bottom: 8px; }
+    .process-steps-wrapper { position: relative; margin-top: 56px; }
+    .process-steps-grid { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+    .process-connector-line { position: absolute; top: 36px; left: 12.5%; right: 12.5%; height: 1px; background: var(--brass); opacity: .6; }
+    .step-item { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .step-badge-circle { position: relative; width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; border: 1px solid var(--brass); box-shadow: 0 0 0 8px var(--paper); transition: transform .3s var(--ease); }
+    .step-item:hover .step-badge-circle { transform: translateY(-3px); }
+    .step-badge-circle svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .step-badge-sage { background: var(--paper); color: var(--peacock); }
+    .step-badge-rust { background: var(--peacock); border-color: var(--peacock); color: var(--champagne); }
+    .step-number-pill { position: absolute; top: -4px; right: -6px; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--champagne); color: var(--night); font-size: .8125rem; font-weight: 700; box-shadow: 0 0 0 3px var(--paper); }
+    .step-title { font-family: var(--font-display); font-weight: 400; font-size: 1.35rem; line-height: 1.3; margin-bottom: 8px; }
+    .step-desc { font-size: .9375rem; color: var(--muted); max-width: 30ch; }
 
-    /* Vision + CTA */
-    .vision { padding-top: 0; }
-    .banner { background: var(--sage-banner); border-radius: 20px; padding: 72px 32px; text-align: center; }
-    .banner .lead { margin: 0 auto 30px; color: #3D3730; }
-    footer { border-top: 1px solid var(--border); padding: 30px 20px; text-align: center; font-size: .82rem; color: #756D63; }
+    /* ==========================================================================
+       VALUES
+       ========================================================================== */
+    .values-section { padding: var(--section-y) 0; background: var(--mist); }
+    .values-section .container { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+    .values-section .section-title { text-align: left; margin: 0; max-width: 11ch; }
+    .tailored-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
 
-    /* Scroll reveal (only when JS runs) */
-    .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
-    .js .reveal.in { opacity: 1; transform: none; }
+    /* ==========================================================================
+       FINAL CTA: mandap arch
+       ========================================================================== */
+    .cta-banner-section { padding: var(--section-y) 0; }
+    .cta-banner-card { position: relative; max-width: 880px; margin: 0 auto; padding: clamp(72px, 9vw, 112px) 28px clamp(48px, 6vw, 68px); text-align: center; background: var(--peacock); color: #fff; border-radius: 50% 50% var(--radius) var(--radius) / 42% 42% var(--radius) var(--radius); }
+    .cta-banner-card::before { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(229, 207, 164, .6); border-radius: inherit; pointer-events: none; }
+    .cta-banner-card::after { content: '✦'; position: absolute; top: 34px; left: 50%; transform: translateX(-50%); color: var(--champagne); font-size: .9rem; }
+    .cta-banner-kicker { position: relative; color: var(--champagne); font-size: 1.1rem; font-weight: 500; line-height: 1.45; margin-bottom: 14px; }
+    .cta-banner-title { position: relative; font-size: var(--h2); line-height: 1.2; max-width: 17ch; margin: 0 auto 18px; }
+    .cta-banner-text { position: relative; color: #DCE7E4; font-size: 1.0625rem; line-height: 1.7; max-width: 46ch; margin: 0 auto 30px; text-wrap: pretty; }
+    .cta-banner-card .btn { position: relative; z-index: 1; }
+    .cta-banner-btn { min-height: 48px; padding: 0 30px; background: var(--champagne); color: var(--night); }
+    .cta-banner-btn:hover { background: #F2E2BF; box-shadow: inset 0 0 0 3px #F2E2BF, inset 0 0 0 4px rgba(7, 31, 29, .4); }
 
-    @media (max-width: 900px) {
-      .split, .grid-3 { grid-template-columns: 1fr; gap: 24px; }
-      .steps { grid-template-columns: repeat(2, 1fr); }
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer { background: var(--night); color: var(--on-dark); padding: clamp(56px, 7vw, 80px) 0 32px; }
+    .footer-brand-row { display: flex; align-items: center; gap: 14px; margin-bottom: 40px; }
+    .footer-brand-title { font-family: var(--font-display); font-size: 1.75rem; letter-spacing: .09em; line-height: 1.2; color: var(--champagne); }
+    .footer-bottom-bar { padding-top: 24px; border-top: 1px solid rgba(229, 207, 164, .2); }
+    .footer-copyright { font-size: .8125rem; color: var(--on-dark-muted); }
+
+    /* ==========================================================================
+       RESPONSIVE
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-grid, .statement-grid, .problem-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+      .hero-content-col { max-width: 600px; }
+      .hero-art { max-height: 520px; min-height: 0; }
+      .mandala { margin: 0 auto; max-width: 260px; }
+
+      .coordination-header { display: block; }
+      .coordination-header .section-title { max-width: 18ch; margin-bottom: 18px; }
+      .coordination-cards-grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+      .coord-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; align-content: start; }
+      .coord-img-box { grid-row: span 2; align-self: start; margin: 0; }
+
+      .process-steps-grid { grid-template-columns: repeat(2, 1fr); gap: 44px 32px; }
+      .process-connector-line { display: none; }
+
+      .values-section .container { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+      .values-section .section-title { max-width: none; }
     }
-    @media (max-width: 600px) {
-      :root { --nav-height: 68px; }
-      .nav-container { padding: 0 20px; }
-      section { padding: 70px 0; }
-      .vision { padding-top: 0; }
-      .hero { padding: calc(var(--nav-height) + 56px) 0 72px; }
-      .steps, .values { grid-template-columns: 1fr; }
-      .ring { opacity: .5; }
+
+    @media (max-width: 640px) {
+      :root { --nav-height: 64px; }
+      body { font-size: .9688rem; }
+      .brand-name { font-size: 1.12rem; }
+      .logo-placeholder-box, .brand-logo-img { width: 36px; height: 36px; }
+      .hero-headline { margin-bottom: 20px; }
+      .hero-subheadline::before { width: 24px; }
+      .hero-copy { margin-bottom: 24px; }
+
+      .coord-card { display: flex; }
+      .coord-img-box { margin-bottom: 18px; }
+
+      .tailored-grid { grid-template-columns: minmax(0, 1fr); }
+      .tailored-card { padding: 22px 0; }
+
+      .process-connector-line { display: block; top: 8px; bottom: 40px; left: 28px; right: auto; width: 1px; height: auto; }
+      .process-steps-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+      .step-item { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 22px; align-content: start; text-align: left; }
+      .step-badge-circle { grid-row: span 2; width: 56px; height: 56px; margin: 0; box-shadow: 0 0 0 5px var(--paper); }
+      .step-badge-circle svg { width: 23px; height: 23px; }
+      .step-number-pill { width: 22px; height: 22px; font-size: .75rem; }
+      .step-title { font-size: 1.2rem; }
+
+      .cta-banner-card { border-radius: 50% 50% var(--radius) var(--radius) / 22% 22% var(--radius) var(--radius); }
     }
+
     @media (prefers-reduced-motion: reduce) {
-      .ring { animation: none; }
-      .js .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
 
-  <header class="site-header">
+  <!-- Shared illustration parts -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <g id="nw-star"><path d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2Z"/></g>
+      <g id="nw-lotus">
+        <path d="M0 0 C-18 0 -36 -8 -42 -22 C-28 -22 -10 -14 0 0Z"/>
+        <path d="M0 0 C18 0 36 -8 42 -22 C28 -22 10 -14 0 0Z"/>
+        <path d="M0 0 C-14 -6 -26 -20 -24 -36 C-12 -30 -2 -16 0 0Z"/>
+        <path d="M0 0 C14 -6 26 -20 24 -36 C12 -30 2 -16 0 0Z"/>
+        <path d="M0 0 C-9 -12 -9 -30 0 -42 C9 -30 9 -12 0 0Z"/>
+      </g>
+      <path id="nw-petal" d="M0 -34 C16 -64 16 -100 0 -128 C-16 -100 -16 -64 0 -34Z"/>
+      <path id="nw-petal-s" d="M0 -34 C10 -52 10 -72 0 -90 C-10 -72 -10 -52 0 -34Z"/>
+    </defs>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
     <div class="nav-container">
       <a href="https://adhar0226-ship-it.github.io/NoWorries/" class="brand-group" aria-label="NOWORRIES Home">
-        <!-- Replace with <img> when the logo is ready -->
-        <span class="logo-box">NW</span>
+        <div class="logo-placeholder-box">
+          <img src="https://adhar0226-ship-it.github.io/NoWorries/assets/logo/NoWorries.png" alt="NOWORRIES Logo" class="brand-logo-img">
+        </div>
         <span class="brand-name">NOWORRIES</span>
       </a>
-      <a href="https://adhar0226-ship-it.github.io/NoWorries/mission/" class="btn nav-join">Join</a>
+      <a href="https://adhar0226-ship-it.github.io/NoWorries/mission/" class="btn btn-sign-up-nav">Join</a>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="ring a" aria-hidden="true"></div>
-      <div class="ring b" aria-hidden="true"></div>
-      <div class="container">
-        <div class="eyebrow">Our Mission</div>
-        <h1>Every guest fed.<br><em>Every host at peace.</em></h1>
-        <p class="lead">A wedding should be remembered for its laughter, rituals and food shared together, not for frantic phone calls about how many plates to make.</p>
-        <a href="https://adhar0226-ship-it.github.io/NoWorries/onboarding/" class="btn">Join NOWORRIES</a>
-      </div>
-    </section>
 
-    <section class="statement">
-      <div class="container reveal">
-        <div class="eyebrow">Why we exist</div>
-        <p class="big">To replace guesswork with <em>real answers</em>, so food is planned for the people who are actually coming.</p>
-      </div>
-    </section>
-
-    <section>
-      <div class="container split">
-        <div class="reveal">
-          <div class="eyebrow">The problem</div>
-          <h2>Nobody knows the real number.</h2>
-          <p class="lead">Invitations go out, replies trickle in across calls and chats, and the kitchen still has to commit. That uncertainty costs everyone.</p>
+    <!-- HERO -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content-col">
+          <div class="hero-subheadline">Our Mission</div>
+          <h1 class="hero-headline">Every guest fed.<br><em>Every host at peace.</em></h1>
+          <p class="hero-copy">A wedding should be remembered for its laughter, rituals and food shared together, not for frantic phone calls about how many plates to make.</p>
+          <div class="hero-ctas">
+            <a href="https://adhar0226-ship-it.github.io/NoWorries/onboarding/" class="btn btn-rust">Join NOWORRIES</a>
+          </div>
         </div>
-        <ul class="pain-list">
-          <li class="reveal"><h3>Food goes to waste</h3><p>Cooking extra "just in case" leaves good food, effort and money behind.</p></li>
-          <li class="reveal"><h3>Or it runs short</h3><p>An unexpected rush can leave guests waiting and families embarrassed.</p></li>
-          <li class="reveal"><h3>Hosts carry the stress</h3><p>The people who should be celebrating end up chasing replies and headcounts.</p></li>
+
+        <svg class="hero-art" viewBox="0 0 600 520" role="img" aria-label="A wedding mandap arch above a long shared table, with every plate marked as confirmed">
+          <circle cx="300" cy="270" r="238" class="il-dash"/>
+          <circle cx="300" cy="270" r="210" class="il-hair"/>
+
+          <!-- peacock feathers -->
+          <path d="M78 340 C68 280 84 220 78 176" class="il-brass"/>
+          <ellipse cx="78" cy="150" rx="15" ry="26" class="il-fp"/>
+          <ellipse cx="78" cy="150" rx="9" ry="17" fill="var(--champagne)"/>
+          <ellipse cx="78" cy="150" rx="4" ry="8" class="il-fp"/>
+          <path d="M522 340 C532 280 516 220 522 176" class="il-brass"/>
+          <ellipse cx="522" cy="150" rx="15" ry="26" class="il-fp"/>
+          <ellipse cx="522" cy="150" rx="9" ry="17" fill="var(--champagne)"/>
+          <ellipse cx="522" cy="150" rx="4" ry="8" class="il-fp"/>
+
+          <!-- mandap -->
+          <path d="M150 470 V210 M170 470 V210 M430 470 V210 M450 470 V210" class="il-line"/>
+          <path d="M140 470 H180 M420 470 H460" class="il-line"/>
+          <path d="M150 210 C150 120 230 80 300 58 C370 80 450 120 450 210 L430 210 C430 135 365 100 300 82 C235 100 170 135 170 210Z" class="il-band"/>
+          <use href="#nw-lotus" class="il-lotus" transform="translate(300 60) scale(.55)"/>
+          <use href="#nw-star" class="il-star" transform="translate(300 20)"/>
+
+          <!-- hanging marigold strands -->
+          <path d="M181 161 V200 M211 125 V171 M252 99 V141 M300 82 V126 M348 99 V141 M389 125 V171 M419 161 V200" class="il-brass"/>
+          <circle cx="181" cy="206" r="6" class="il-fc"/>
+          <circle cx="211" cy="177" r="6" class="il-fc"/>
+          <circle cx="252" cy="147" r="6" class="il-fc"/>
+          <circle cx="300" cy="132" r="6" class="il-fc"/>
+          <circle cx="348" cy="147" r="6" class="il-fc"/>
+          <circle cx="389" cy="177" r="6" class="il-fc"/>
+          <circle cx="419" cy="206" r="6" class="il-fc"/>
+
+          <!-- shared table -->
+          <path d="M60 470 H540" class="il-brass"/>
+          <path d="M126 414 L118 470 M474 414 L482 470" class="il-line"/>
+          <rect x="96" y="402" width="408" height="12" rx="4" class="il-pot"/>
+
+          <g>
+            <path d="M185 362 V390 M242 362 V390 M300 362 V390 M358 362 V390 M415 362 V390" class="il-brass" stroke-dasharray="2 5"/>
+            <ellipse cx="185" cy="398" rx="22" ry="6" class="il-plate"/><ellipse cx="185" cy="397" rx="11" ry="3" class="il-fc"/>
+            <ellipse cx="242" cy="398" rx="22" ry="6" class="il-plate"/><ellipse cx="242" cy="397" rx="11" ry="3" class="il-fc"/>
+            <ellipse cx="300" cy="398" rx="22" ry="6" class="il-plate"/><ellipse cx="300" cy="397" rx="11" ry="3" class="il-fc"/>
+            <ellipse cx="358" cy="398" rx="22" ry="6" class="il-plate"/><ellipse cx="358" cy="397" rx="11" ry="3" class="il-fc"/>
+            <ellipse cx="415" cy="398" rx="22" ry="6" class="il-plate"/><ellipse cx="415" cy="397" rx="11" ry="3" class="il-fc"/>
+
+            <circle cx="185" cy="350" r="12" class="il-fp"/><path d="M179 350 l4 4 l8 -9" class="il-check"/>
+            <circle cx="242" cy="350" r="12" class="il-fp"/><path d="M236 350 l4 4 l8 -9" class="il-check"/>
+            <circle cx="300" cy="350" r="12" class="il-fp"/><path d="M294 350 l4 4 l8 -9" class="il-check"/>
+            <circle cx="358" cy="350" r="12" class="il-fp"/><path d="M352 350 l4 4 l8 -9" class="il-check"/>
+            <circle cx="415" cy="350" r="12" class="il-fp"/><path d="M409 350 l4 4 l8 -9" class="il-check"/>
+          </g>
+
+          <!-- lotus + sparkles -->
+          <use href="#nw-lotus" class="il-lotus" transform="translate(58 464) scale(.9)"/>
+          <use href="#nw-lotus" class="il-lotus" transform="translate(542 464) scale(.9)"/>
+          <use href="#nw-star" class="il-star" transform="translate(112 92)"/>
+          <use href="#nw-star" class="il-star" transform="translate(492 84)"/>
+          <use href="#nw-star" class="il-star" transform="translate(40 290) scale(.7)"/>
+          <use href="#nw-star" class="il-star" transform="translate(562 300) scale(.7)"/>
+          <use href="#nw-star" class="il-star" transform="translate(300 500) scale(.8)"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- WHY WE EXIST -->
+    <section class="statement-section">
+      <div class="container statement-grid">
+        <div>
+          <div class="section-subtitle-rust">Why we exist</div>
+          <h2 class="statement-title">To replace guesswork with <em>real answers</em>, so food is planned for the people who are actually coming.</h2>
+        </div>
+        <svg class="mandala" viewBox="-180 -180 360 360" aria-hidden="true">
+          <circle r="168" class="il-mand il-mand-s" stroke-dasharray="3 7"/>
+          <circle r="150" class="il-mand"/>
+          <g class="il-mand">
+            <use href="#nw-petal" transform="rotate(0)"/><use href="#nw-petal" transform="rotate(30)"/>
+            <use href="#nw-petal" transform="rotate(60)"/><use href="#nw-petal" transform="rotate(90)"/>
+            <use href="#nw-petal" transform="rotate(120)"/><use href="#nw-petal" transform="rotate(150)"/>
+            <use href="#nw-petal" transform="rotate(180)"/><use href="#nw-petal" transform="rotate(210)"/>
+            <use href="#nw-petal" transform="rotate(240)"/><use href="#nw-petal" transform="rotate(270)"/>
+            <use href="#nw-petal" transform="rotate(300)"/><use href="#nw-petal" transform="rotate(330)"/>
+          </g>
+          <g class="il-mand il-mand-s">
+            <use href="#nw-petal-s" transform="rotate(15)"/><use href="#nw-petal-s" transform="rotate(45)"/>
+            <use href="#nw-petal-s" transform="rotate(75)"/><use href="#nw-petal-s" transform="rotate(105)"/>
+            <use href="#nw-petal-s" transform="rotate(135)"/><use href="#nw-petal-s" transform="rotate(165)"/>
+            <use href="#nw-petal-s" transform="rotate(195)"/><use href="#nw-petal-s" transform="rotate(225)"/>
+            <use href="#nw-petal-s" transform="rotate(255)"/><use href="#nw-petal-s" transform="rotate(285)"/>
+            <use href="#nw-petal-s" transform="rotate(315)"/><use href="#nw-petal-s" transform="rotate(345)"/>
+          </g>
+          <circle r="26" class="il-mand"/>
+          <use href="#nw-star" class="il-star-c" transform="scale(2)"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- THE PROBLEM -->
+    <section class="problem-section">
+      <div class="container problem-grid">
+        <div>
+          <div class="section-subtitle-rust">The problem</div>
+          <h2 class="section-title">Nobody knows the real number.</h2>
+          <p class="section-desc">Invitations go out, replies trickle in across calls and chats, and the kitchen still has to commit. That uncertainty costs everyone.</p>
+
+          <svg class="problem-art" viewBox="0 0 340 200" aria-hidden="true">
+            <circle cx="86" cy="104" r="52" class="il-dash"/>
+            <circle cx="86" cy="104" r="32" class="il-hair"/>
+            <circle cx="254" cy="108" r="52" class="il-dash"/>
+            <circle cx="254" cy="108" r="32" class="il-hair"/>
+            <circle cx="170" cy="92" r="52" class="il-brass" stroke-dasharray="4 6"/>
+            <circle cx="170" cy="92" r="34" class="il-plate"/>
+            <path d="M158 84 C158 68 184 68 184 84 C184 95 171 95 171 106" class="il-line" stroke-width="3"/>
+            <circle cx="171" cy="119" r="2.8" class="il-fp"/>
+            <use href="#nw-star" class="il-star" transform="translate(40 40) scale(.8)"/>
+            <use href="#nw-star" class="il-star" transform="translate(300 44) scale(.8)"/>
+            <use href="#nw-star" class="il-star" transform="translate(170 180) scale(.7)"/>
+          </svg>
+        </div>
+
+        <ul class="problem-list">
+          <li class="tailored-card">
+            <div class="tailored-icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></div>
+            <h3 class="tailored-card-title">Food goes to waste</h3>
+            <p class="tailored-card-desc">Cooking extra "just in case" leaves good food, effort and money behind.</p>
+          </li>
+          <li class="tailored-card">
+            <div class="tailored-icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg></div>
+            <h3 class="tailored-card-title">Or it runs short</h3>
+            <p class="tailored-card-desc">An unexpected rush can leave guests waiting and families embarrassed.</p>
+          </li>
+          <li class="tailored-card">
+            <div class="tailored-icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2M20.5 8.5c1 1.2 1 3.8 0 5M3.5 8.5c-1 1.2-1 3.8 0 5"/></svg></div>
+            <h3 class="tailored-card-title">Hosts carry the stress</h3>
+            <p class="tailored-card-desc">The people who should be celebrating end up chasing replies and headcounts.</p>
+          </li>
         </ul>
       </div>
     </section>
 
-    <section class="roles">
+    <!-- WHO WE'RE FOR -->
+    <section class="roles-section">
       <div class="container">
-        <div class="center reveal">
-          <div class="eyebrow">Who we're for</div>
-          <h2>Three people. One shared picture.</h2>
-          <p class="lead">When everyone sees the same information, nobody has to guess.</p>
+        <div class="coordination-header">
+          <h2 class="section-title">Three people. One shared picture.</h2>
+          <div class="section-subtitle-rust">Who we're for</div>
+          <p class="section-desc">When everyone sees the same information, nobody has to guess.</p>
         </div>
-        <div class="grid-3">
-          <article class="card reveal">
-            <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg></div>
-            <h3>Hosts</h3>
-            <p>Create your event, see RSVPs in one place and stay with your family instead of your phone.</p>
+
+        <div class="coordination-cards-grid">
+
+          <!-- Hosts -->
+          <article class="coord-card">
+            <div class="coord-img-box">
+              <svg class="role-art" viewBox="0 0 350 250" role="img" aria-label="A mandap beside a card listing confirmed RSVPs">
+                <path d="M34 214 V128 C34 92 62 66 84 48 C106 66 134 92 134 128 V214" class="il-line"/>
+                <path d="M50 214 V130 C50 100 70 80 84 66 C98 80 118 100 118 130 V214" class="il-hair"/>
+                <path d="M20 214 H146" class="il-brass"/>
+                <use href="#nw-lotus" class="il-lotus" transform="translate(84 212) scale(.7)"/>
+                <use href="#nw-star" class="il-star" transform="translate(84 28)"/>
+
+                <rect x="156" y="36" width="168" height="178" rx="4" class="il-card"/>
+                <path d="M156 68 H324" class="il-hair"/>
+                <path d="M172 52 H214" class="il-brass"/>
+
+                <circle cx="178" cy="94" r="9" class="il-fp"/><path d="M174 94 l3 3 l6 -7" class="il-check"/><path d="M198 94 H290" class="il-bar"/>
+                <circle cx="178" cy="128" r="9" class="il-fp"/><path d="M174 128 l3 3 l6 -7" class="il-check"/><path d="M198 128 H270" class="il-bar"/>
+                <circle cx="178" cy="162" r="9" class="il-fp"/><path d="M174 162 l3 3 l6 -7" class="il-check"/><path d="M198 162 H284" class="il-bar"/>
+                <circle cx="178" cy="196" r="9" class="il-pending"/><path d="M198 196 H252" class="il-bar"/>
+              </svg>
+            </div>
+            <div class="role-head">
+              <div class="tailored-icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg></div>
+              <h3 class="role-title">Hosts</h3>
+            </div>
+            <p class="role-text">Create your event, see RSVPs in one place and stay with your family instead of your phone.</p>
           </article>
-          <article class="card reveal">
-            <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
-            <h3>Guests</h3>
-            <p>Reply in moments and share your food preferences, so there is something on the table for you.</p>
+
+          <!-- Guests -->
+          <article class="coord-card">
+            <div class="coord-img-box">
+              <svg class="role-art" viewBox="0 0 350 250" role="img" aria-label="A thali plate with a confirmation badge">
+                <path d="M40 218 H310" class="il-brass"/>
+                <path d="M48 214 C52 172 70 150 96 142 C98 170 82 200 48 214Z" class="il-fc"/>
+                <path d="M48 214 C60 188 76 166 96 142" class="il-line"/>
+                <circle cx="175" cy="132" r="84" class="il-plate"/>
+                <circle cx="175" cy="132" r="68" class="il-brass" stroke-dasharray="3 5"/>
+                <circle cx="175" cy="92" r="14" class="il-fc"/>
+                <circle cx="213" cy="120" r="14" class="il-fc"/>
+                <circle cx="198" cy="164" r="14" class="il-fc"/>
+                <circle cx="152" cy="164" r="14" class="il-fc"/>
+                <circle cx="137" cy="120" r="14" class="il-fc"/>
+                <circle cx="175" cy="132" r="12" class="il-fp"/>
+                <use href="#nw-star" class="il-star-c" transform="translate(175 132) scale(.8)"/>
+                <circle cx="272" cy="64" r="22" class="il-fp"/>
+                <path d="M261 64 l8 8 l14 -16" class="il-check" stroke-width="3"/>
+                <path d="M258 82 l-8 14 l17 -7Z" class="il-fp"/>
+                <use href="#nw-star" class="il-star" transform="translate(300 150) scale(.8)"/>
+                <use href="#nw-star" class="il-star" transform="translate(40 60) scale(.8)"/>
+              </svg>
+            </div>
+            <div class="role-head">
+              <div class="tailored-icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
+              <h3 class="role-title">Guests</h3>
+            </div>
+            <p class="role-text">Reply in moments and share your food preferences, so there is something on the table for you.</p>
           </article>
-          <article class="card reveal">
-            <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 10V7M10 7h4M4 20h16"/></svg></div>
-            <h3>Caterers</h3>
-            <p>Plan quantities around real counts and let the host know when each food category is ready.</p>
+
+          <!-- Caterers -->
+          <article class="coord-card">
+            <div class="coord-img-box">
+              <svg class="role-art" viewBox="0 0 350 250" role="img" aria-label="A handi cooking pot with steam and food categories marked ready">
+                <path d="M40 218 H310" class="il-brass"/>
+                <path d="M150 84 C142 72 158 64 150 52" class="il-steam"/>
+                <path d="M175 80 C167 66 183 58 175 44" class="il-steam"/>
+                <path d="M200 84 C192 72 208 64 200 52" class="il-steam"/>
+                <path d="M104 132 H246 C246 190 214 216 175 216 C136 216 104 190 104 132Z" class="il-pot"/>
+                <path d="M116 132 C116 98 234 98 234 132Z" class="il-pot"/>
+                <path d="M96 132 H254" class="il-line"/>
+                <circle cx="175" cy="96" r="6" class="il-fp"/>
+                <path d="M122 160 H228" class="il-brass"/>
+                <path d="M104 142 C84 142 84 168 108 168" class="il-line"/>
+                <path d="M246 142 C266 142 266 168 242 168" class="il-line"/>
+
+                <ellipse cx="58" cy="210" rx="26" ry="7" class="il-plate"/>
+                <ellipse cx="58" cy="201" rx="26" ry="7" class="il-plate"/>
+                <ellipse cx="58" cy="192" rx="26" ry="7" class="il-plate"/>
+
+                <circle cx="276" cy="46" r="11" class="il-fp"/><path d="M271 46 l3 3 l6 -7" class="il-check"/>
+                <circle cx="302" cy="46" r="11" class="il-fp"/><path d="M297 46 l3 3 l6 -7" class="il-check"/>
+                <circle cx="328" cy="46" r="11" class="il-pending"/>
+                <use href="#nw-lotus" class="il-lotus" transform="translate(300 214) scale(.55)"/>
+                <use href="#nw-star" class="il-star" transform="translate(60 110) scale(.8)"/>
+              </svg>
+            </div>
+            <div class="role-head">
+              <div class="tailored-icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 10V7M10 7h4M4 20h16"/></svg></div>
+              <h3 class="role-title">Caterers</h3>
+            </div>
+            <p class="role-text">Plan quantities around real counts and let the host know when each food category is ready.</p>
           </article>
+
         </div>
       </div>
     </section>
 
-    <section>
+    <!-- HOW WE GET THERE -->
+    <section class="process-section">
       <div class="container">
-        <div class="center reveal">
-          <div class="eyebrow">How we get there</div>
-          <h2>From invitation to last plate.</h2>
+        <div class="section-subtitle-rust" style="text-align:center">How we get there</div>
+        <h2 class="section-title section-title-center">From invitation to last plate.</h2>
+
+        <div class="process-steps-wrapper">
+          <div class="process-connector-line" aria-hidden="true"></div>
+          <ol class="process-steps-grid">
+            <li class="step-item">
+              <div class="step-badge-circle step-badge-sage">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>
+                <span class="step-number-pill">1</span>
+              </div>
+              <h3 class="step-title">Invite</h3>
+              <p class="step-desc">The host sets up the event and shares access with guests.</p>
+            </li>
+            <li class="step-item">
+              <div class="step-badge-circle step-badge-sage">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>
+                <span class="step-number-pill">2</span>
+              </div>
+              <h3 class="step-title">RSVP</h3>
+              <p class="step-desc">Guests confirm whether they are coming and what they eat.</p>
+            </li>
+            <li class="step-item">
+              <div class="step-badge-circle step-badge-sage">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM3 11h18M9 7c0-1.5 1.5-1.5 1.5-3M14 7c0-1.5 1.5-1.5 1.5-3"/></svg>
+                <span class="step-number-pill">3</span>
+              </div>
+              <h3 class="step-title">Prepare</h3>
+              <p class="step-desc">The caterer plans the kitchen around those numbers.</p>
+            </li>
+            <li class="step-item">
+              <div class="step-badge-circle step-badge-rust">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>
+                <span class="step-number-pill">4</span>
+              </div>
+              <h3 class="step-title">Celebrate</h3>
+              <p class="step-desc">Food readiness is visible, and the family can simply enjoy.</p>
+            </li>
+          </ol>
         </div>
-        <ol class="steps">
-          <li class="step reveal"><h3>Invite</h3><p>The host sets up the event and shares access with guests.</p></li>
-          <li class="step reveal"><h3>RSVP</h3><p>Guests confirm whether they are coming and what they eat.</p></li>
-          <li class="step reveal"><h3>Prepare</h3><p>The caterer plans the kitchen around those numbers.</p></li>
-          <li class="step reveal"><h3>Celebrate</h3><p>Food readiness is visible, and the family can simply enjoy.</p></li>
-        </ol>
       </div>
     </section>
 
-    <section class="roles">
+    <!-- WHAT WE STAND FOR -->
+    <section class="values-section">
       <div class="container">
-        <div class="center reveal">
-          <div class="eyebrow">What we stand for</div>
-          <h2>Our promises to you.</h2>
+        <div>
+          <div class="section-subtitle-rust">What we stand for</div>
+          <h2 class="section-title">Our promises to you.</h2>
         </div>
-        <div class="values reveal">
-          <div class="value"><h3>Simple for everyone</h3><p>From college friends to grandparents, using it should need no instructions.</p></div>
-          <div class="value"><h3>Respect for food</h3><p>Better counts mean less cooked only to be thrown away.</p></div>
-          <div class="value"><h3>Respect for tradition</h3><p>Every family and community eats differently. Planning should honour that.</p></div>
-          <div class="value"><h3>Clarity over chaos</h3><p>One reliable source instead of scattered lists, calls and messages.</p></div>
+        <div class="tailored-grid">
+          <div class="tailored-card">
+            <div class="tailored-icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5M15.5 14.8c3 0 5.5 1.7 5.5 5"/></svg></div>
+            <h3 class="tailored-card-title">Simple for everyone</h3>
+            <p class="tailored-card-desc">From college friends to grandparents, using it should need no instructions.</p>
+          </div>
+          <div class="tailored-card">
+            <div class="tailored-icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 10 5 20 4c0 10-4 15-13 15M5 19c3-5 6-8 10-10"/></svg></div>
+            <h3 class="tailored-card-title">Respect for food</h3>
+            <p class="tailored-card-desc">Better counts mean less cooked only to be thrown away.</p>
+          </div>
+          <div class="tailored-card">
+            <div class="tailored-icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h18c0 4-4 7-9 7s-9-3-9-7zM12 3c2 2.5 3 4 3 6a3 3 0 0 1-6 0c0-2 1-3.5 3-6z"/></svg></div>
+            <h3 class="tailored-card-title">Respect for tradition</h3>
+            <p class="tailored-card-desc">Every family and community eats differently. Planning should honour that.</p>
+          </div>
+          <div class="tailored-card">
+            <div class="tailored-icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h10M16 17.5l2 2 3.5-4"/></svg></div>
+            <h3 class="tailored-card-title">Clarity over chaos</h3>
+            <p class="tailored-card-desc">One reliable source instead of scattered lists, calls and messages.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="vision" style="margin-top: 90px;">
+    <!-- WHERE WE'RE GOING -->
+    <section class="cta-banner-section">
       <div class="container">
-        <div class="banner reveal">
-          <div class="eyebrow">Where we're going</div>
-          <h2>Weddings first. Then every gathering.</h2>
-          <p class="lead">We are starting where the stakes feel highest, and we hope to bring the same calm to more kinds of events.</p>
-          <a href="https://adhar0226-ship-it.github.io/NoWorries/onboarding/" class="btn">Join NOWORRIES</a>
+        <div class="cta-banner-card">
+          <div class="cta-banner-kicker">Where we're going</div>
+          <h2 class="cta-banner-title">Weddings first. Then every gathering.</h2>
+          <p class="cta-banner-text">We are starting where the stakes feel highest, and we hope to bring the same calm to more kinds of events.</p>
+          <a href="https://adhar0226-ship-it.github.io/NoWorries/onboarding/" class="btn btn-rust cta-banner-btn">Join NOWORRIES</a>
         </div>
       </div>
     </section>
+
   </main>
 
-  <footer>&copy; 2026 NOWORRIES. All rights reserved.</footer>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand-row">
+        <div class="logo-placeholder-box">
+          <img src="https://adhar0226-ship-it.github.io/NoWorries/assets/logo/NoWorries.png" alt="" class="brand-logo-img">
+        </div>
+        <span class="footer-brand-title">NOWORRIES</span>
+      </div>
+      <div class="footer-bottom-bar">
+        <p class="footer-copyright">&copy; 2026 NOWORRIES. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    if ('IntersectionObserver' in window) {
-      document.documentElement.classList.add('js');
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.15 });
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    }
+    (function () {
+      var header = document.getElementById('siteHeader');
+      var lastY = window.scrollY;
+      window.addEventListener('scroll', function () {
+        var y = window.scrollY;
+        header.classList.toggle('header-scrolled', y > 8);
+        header.classList.toggle('header-hidden', y > lastY && y > 120);
+        lastY = y;
+      }, { passive: true });
+    })();
   </script>
 </body>
 </html>
