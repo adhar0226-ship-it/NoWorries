@@ -1,195 +1,1412 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Legal &amp; Policies — NOWORRIES</title>
-<meta name="description" content="Privacy, terms, refunds, cookies, disclaimer and legal enquiries for NOWORRIES.">
-<link rel="icon" href="https://adhar0226-ship-it.github.io/NoWorries/assets/logo/NoWorries.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
-<style>
-:root{--paper:#FDFDFC;--mist:rgba(233,240,237,.72);--ink:#10211F;--muted:#52625F;--peacock:#12524C;--peacock-deep:#0B3532;--night:#071F1D;--brass:#B89660;--brass-ink:#7A5D2B;--champagne:#E5CFA4;--lotus:#A93B56;--line:#DCE3E0;--line-strong:#BCC9C5;--on-dark:#EEF3F1;--on-dark-muted:#A9BDB8;--font-display:'Marcellus','Cormorant Garamond',Georgia,serif;--font-body:'Hanken Grotesk',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--h2:clamp(1.85rem,1.15rem + 1.9vw,2.75rem);--section-y:clamp(64px,8vw,112px);--gutter:clamp(20px,4vw,40px);--radius:4px;--nav-height:72px;--max-width:1200px;--ease:cubic-bezier(.2,.7,.2,1)}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none;transition:color .2s var(--ease),background-color .2s var(--ease)}
-button{cursor:pointer;font-family:inherit;color:inherit;border:none;background:none}
-img{max-width:100%;display:block}
-ul{list-style:none}
-::selection{background:var(--champagne);color:var(--night)}
-:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
-.container{width:100%;max-width:calc(var(--max-width) + 2*var(--gutter));margin:0 auto;padding:0 var(--gutter)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border:1px solid transparent;border-radius:var(--radius);font-size:.9375rem;font-weight:600;line-height:1;letter-spacing:.01em;white-space:nowrap;transition:background-color .22s var(--ease),color .22s var(--ease),box-shadow .22s var(--ease),transform .12s var(--ease)}
-.btn:active{transform:translateY(1px) scale(.99)}
-.btn-rust{background:var(--peacock);color:#fff;box-shadow:inset 0 0 0 0 var(--champagne)}
-.btn-rust:hover,.btn-rust:focus-visible{background:var(--peacock-deep);box-shadow:inset 0 0 0 3px var(--peacock-deep),inset 0 0 0 4px rgba(229,207,164,.75)}
-.btn-rust.cta-banner-btn{background:var(--champagne);color:var(--night)}
-.btn-rust.cta-banner-btn:hover,.btn-rust.cta-banner-btn:focus-visible{background:#F2E2BF;box-shadow:inset 0 0 0 3px #F2E2BF,inset 0 0 0 4px rgba(7,31,29,.4)}
-/* header */
-.site-header{position:fixed;inset:0 0 auto 0;height:var(--nav-height);background:rgba(253,253,252,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;z-index:1000;transition:transform .4s var(--ease),border-color .25s,box-shadow .25s}
-.site-header.header-hidden{transform:translateY(-100%)}
-.site-header.header-scrolled{border-bottom-color:var(--line);box-shadow:0 10px 30px -22px rgba(7,31,29,.45)}
-.nav-container{display:flex;align-items:center;justify-content:space-between;height:100%;max-width:calc(var(--max-width) + 2*var(--gutter));margin:0 auto;padding:0 var(--gutter)}
-.brand-group{display:flex;align-items:center;gap:12px}
-.brand-logo-img{width:40px;height:40px;border-radius:6px;object-fit:cover}
-.brand-name{font-family:var(--font-display);font-size:1.28rem;letter-spacing:.09em;line-height:1}
-.nav-actions{display:flex;align-items:center;gap:12px}
-.btn-sign-in{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;font-size:.9375rem;font-weight:500;background:linear-gradient(var(--brass),var(--brass)) no-repeat 12px calc(100% - 7px)/0 1px;transition:background-size .25s var(--ease),color .2s}
-.btn-sign-in:hover{color:var(--peacock);background-size:calc(100% - 24px) 1px}
-.btn-sign-up-nav{min-height:40px;padding:0 20px;border-color:var(--peacock);color:var(--peacock)}
-.btn-sign-up-nav:hover{background:var(--peacock);color:#fff}
-.nav-toggle-btn{position:relative;width:44px;height:44px;margin-right:-10px;border-radius:var(--radius)}
-.nav-toggle-btn:hover{background:rgba(18,82,76,.07)}
-.nav-toggle-btn span{position:absolute;left:11px;width:22px;height:1.5px;background:var(--ink);transition:transform .3s var(--ease),opacity .2s,width .25s var(--ease)}
-.nav-toggle-btn span:nth-child(1){top:15px}.nav-toggle-btn span:nth-child(2){top:21.5px;width:15px;left:18px}.nav-toggle-btn span:nth-child(3){top:28px}
-.nav-toggle-btn:hover span:nth-child(2){width:22px;left:11px}
-.nav-toggle-btn.active span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}.nav-toggle-btn.active span:nth-child(2){opacity:0}.nav-toggle-btn.active span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
-.nav-dropdown-overlay{position:fixed;top:var(--nav-height);left:0;width:100%;max-height:0;overflow:hidden;opacity:0;visibility:hidden;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 30px 50px -30px rgba(7,31,29,.35);transition:max-height .45s var(--ease),opacity .25s,visibility .25s;z-index:999}
-.nav-dropdown-overlay.open{max-height:calc(100vh - var(--nav-height));max-height:calc(100dvh - var(--nav-height));overflow-y:auto;overscroll-behavior:contain;opacity:1;visibility:visible}
-.nav-dropdown-inner{max-width:calc(var(--max-width) + 2*var(--gutter));margin:0 auto;padding:32px var(--gutter) 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px 48px}
-.nav-group-title{font-family:var(--font-display);font-size:1.05rem;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.nav-links-list a{display:flex;align-items:center;gap:10px;min-height:36px;font-size:.9375rem;color:var(--muted)}
-.nav-links-list a::before{content:'';width:0;height:1px;background:var(--brass);margin-right:-10px;transition:width .22s var(--ease),margin .22s var(--ease)}
-.nav-links-list a:hover,.nav-links-list a:focus-visible{color:var(--ink)}
-.nav-links-list a:hover::before,.nav-links-list a:focus-visible::before{width:14px;margin-right:0}
-.nav-auth-mobile{display:none}
-/* masthead */
-.masthead{padding:calc(var(--nav-height) + clamp(40px,6vw,80px)) 0 clamp(48px,6vw,80px)}
-.masthead .container{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:end}
-.kicker{display:flex;align-items:center;gap:14px;font-family:var(--font-display);font-size:clamp(1.1rem,.9rem + .6vw,1.35rem);color:var(--brass-ink);margin-bottom:14px}
-.kicker::before{content:'';width:40px;height:1px;background:var(--brass)}
-h1,h2{font-family:var(--font-display);font-weight:400;text-wrap:balance}
-h1{font-size:clamp(2.15rem,1.15rem + 2.65vw,3.6rem);line-height:1.08;letter-spacing:-.015em;margin-bottom:24px;max-width:12ch}
-.lead{font-size:1.0625rem;line-height:1.7;color:var(--muted);max-width:44ch}
-.contents{border-top:1px solid var(--ink)}
-.contents a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px;padding:8px 4px;border-bottom:1px solid var(--line-strong);font-weight:500;transition:padding .25s var(--ease),color .2s}
-.contents a::after{content:'↓';color:var(--brass-ink)}
-.contents a:hover{color:var(--peacock);padding-left:10px}
-.band-rule{background:var(--night);color:var(--champagne);text-align:center;padding:13px 20px;font-family:var(--font-display);letter-spacing:.04em}
-/* documents */
-.doc{padding:var(--section-y) 0;scroll-margin-top:24px}
-.mist{background:var(--mist)}
-.split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:center}
-.split.flip{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
-.doc h2{position:relative;font-size:var(--h2);line-height:1.16;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line-strong)}
-.doc h2::after{content:'';position:absolute;left:0;bottom:-1px;width:40px;height:2px;background:var(--brass);transition:width .5s var(--ease)}
-.item:hover h2::after,.item:focus-within h2::after{width:100%}
-.desc{color:var(--muted);font-size:1.05rem;line-height:1.7;max-width:48ch;margin-bottom:28px;text-wrap:pretty}
-.art{display:block;overflow:hidden;border-radius:var(--radius)}
-.art svg{display:block;width:100%;height:auto;transition:transform .7s var(--ease)}
-.item:hover .art svg,.item:focus-within .art svg{transform:scale(1.035)}
-.fx{transition:transform .5s var(--ease)}
-.item:hover .up,.item:focus-within .up{transform:translateY(-3px)}
-.item:hover .down,.item:focus-within .down{transform:translateY(3px)}
-.item:hover .side,.item:focus-within .side{transform:translateX(3px)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px)}
-.pair .doc{padding:0;display:flex;flex-direction:column;align-items:flex-start}
-.pair .art{align-self:stretch;background:var(--paper);border:1px solid var(--line);margin-bottom:28px}
-.pair h2{align-self:stretch}
-.pair .desc{flex:1}
-.pair-wrap{padding:var(--section-y) 0}
-.dark{background:var(--peacock-deep);color:var(--on-dark)}
-.dark h2{border-color:rgba(229,207,164,.3)}
-.dark .desc{color:var(--on-dark-muted)}
-/* contact arch */
-.arch{position:relative;max-width:880px;margin:0 auto;padding:clamp(72px,9vw,112px) 28px clamp(48px,6vw,68px);text-align:center;background:var(--peacock);color:#fff;border-radius:50% 50% var(--radius) var(--radius)/30% 30% var(--radius) var(--radius)}
-.arch::before{content:'';position:absolute;inset:12px;border:1px solid rgba(229,207,164,.6);border-radius:inherit;pointer-events:none}
-.arch::after{content:'✦';position:absolute;top:34px;left:50%;transform:translateX(-50%);color:var(--champagne);font-size:.9rem}
-.arch>*{position:relative;z-index:1}
-.arch .art{max-width:340px;margin:0 auto 20px}
-.doc .arch h2{border:0;margin-bottom:0}
-.doc .arch h2::after{left:50%;transform:translateX(-50%)}
-.doc .arch:hover h2::after,.doc .arch:focus-within h2::after{width:160px}
-.arch .desc{color:var(--on-dark);margin:0 auto 28px}
-.ledger{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:clamp(32px,5vw,56px) 0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center}
-/* footer */
-.site-footer{background:var(--night);color:var(--on-dark);padding:clamp(56px,7vw,80px) 0 32px}
-.footer-columns-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.5fr;gap:40px;margin-bottom:52px}
-.footer-brand-title{font-family:var(--font-display);font-size:1.75rem;letter-spacing:.09em;line-height:1.2;color:var(--champagne);margin-bottom:10px}
-.footer-tagline{font-size:.9375rem;color:var(--on-dark-muted);max-width:28ch}
-.footer-nav-list a{display:inline-block;padding:5px 0;font-size:.9063rem;line-height:1.5;color:var(--on-dark-muted)}
-.footer-columns-grid .footer-nav-list a{color:var(--on-dark)}
-.footer-nav-list a:hover,.footer-columns-grid .footer-nav-list a:hover{color:var(--champagne)}
-.footer-subnav-section{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding-top:40px;margin-bottom:40px;border-top:1px solid rgba(229,207,164,.2)}
-.footer-subnav-group-title{font-family:var(--font-display);font-size:1.05rem;margin-bottom:10px;color:var(--champagne)}
-.footer-copyright{font-size:.8125rem;color:var(--on-dark-muted);padding-top:24px;border-top:1px solid rgba(229,207,164,.2)}
-@media(max-width:1080px){.nav-actions>.btn-sign-in,.nav-actions>.btn-sign-up-nav{display:none}.nav-auth-mobile{grid-column:1/-1;display:flex;gap:12px}.footer-columns-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:960px){.masthead .container,.split,.split.flip,.ledger{grid-template-columns:minmax(0,1fr);gap:36px}}
-@media(max-width:720px){.pair{grid-template-columns:minmax(0,1fr);gap:64px}}
-@media(max-width:640px){:root{--nav-height:64px}body{font-size:.9688rem}.brand-name{font-size:1.12rem}.brand-logo-img{width:36px;height:36px}.arch{border-radius:50% 50% var(--radius) var(--radius)/14% 14% var(--radius) var(--radius)}.footer-columns-grid>:first-child,.footer-columns-grid>:last-child{grid-column:1/-1}.footer-subnav-section{grid-template-columns:1fr;gap:28px}.footer-copyright{text-align:center}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.item .art svg,.item .fx{transform:none!important}}
-/* illustration palette (design tokens only) */
-.p{fill:var(--paper)}.k{fill:var(--peacock)}.d{fill:var(--peacock-deep)}.c{fill:var(--champagne)}.b{fill:var(--brass)}.t{fill:var(--lotus)}.n{fill:var(--night)}
-.o{stroke:var(--night);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.ln{fill:none;stroke:var(--brass);stroke-width:1.5;stroke-linecap:round}
-.lk{fill:none;stroke:var(--peacock);stroke-width:2;stroke-linecap:round}
-.lc{fill:none;stroke:var(--champagne);stroke-width:1.5;stroke-linecap:round}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOWORRIES — Indian Wedding Management Platform</title>
+  <meta name="description" content="NOWORRIES connects Hosts, Guests, and Caterers for flawless Indian wedding attendance, dietary planning, and celebration management.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+  <link rel="icon" href="https://adhar0226-ship-it.github.io/NoWorries/assets/logo/NoWorries.png" type="image/NoWorries-icon">
+  
+  <style>
+    /* ==========================================================================
+       TOKENS  (peacock + champagne, drawn from the illustrations and logo)
+       ========================================================================== */
+    :root {
+      --paper: #FDFDFC;
+      --mist: rgba(233, 240, 237, 0.72);
+      --ink: #10211F;
+      --muted: #52625F;
+      --peacock: #12524C;
+      --peacock-deep: #0B3532;
+      --night: #071F1D;
+      --brass: #B89660;
+      --brass-ink: #7A5D2B;
+      --champagne: #E5CFA4;
+      --lotus: #A93B56;
+      --line: #DCE3E0;
+      --line-strong: #BCC9C5;
+      --on-dark: #EEF3F1;
+      --on-dark-muted: #A9BDB8;
+
+      --font-display: 'Marcellus', 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      --h2: clamp(1.85rem, 1.15rem + 1.9vw, 2.75rem);
+      --section-y: clamp(64px, 8vw, 112px);
+      --gutter: clamp(20px, 4vw, 40px);
+      --radius: 4px;
+      --nav-height: 72px;
+      --max-width: 1200px;
+      --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; -webkit-text-size-adjust: 100%; }
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; transition: color .2s var(--ease), background-color .2s var(--ease); }
+    button { cursor: pointer; font-family: inherit; color: inherit; border: none; background: none; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    img { max-width: 100%; height: auto; display: block; }
+    ul { list-style: none; }
+    ::selection { background: var(--champagne); color: var(--night); }
+
+    :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+
+    .container {
+      width: 100%;
+      max-width: calc(var(--max-width) + 2 * var(--gutter));
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    /* ==========================================================================
+       TYPE
+       ========================================================================== */
+    .section-title, .hero-headline, .cta-banner-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      text-wrap: balance;
+    }
+    .section-title { font-size: var(--h2); line-height: 1.16; letter-spacing: -0.005em; margin-bottom: 18px; }
+    .section-title-center { text-align: center; }
+    .section-subtitle-rust { color: var(--brass-ink); font-size: 1.1rem; font-weight: 500; line-height: 1.45; margin-bottom: 14px; }
+    .section-desc { color: var(--muted); font-size: 1.05rem; line-height: 1.7; max-width: 56ch; text-wrap: pretty; }
+    .section-desc-center { text-align: center; margin: 0 auto; }
+
+    /* ==========================================================================
+       BUTTONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 24px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      font-size: .9375rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: .01em;
+      white-space: nowrap;
+      transition: background-color .22s var(--ease), color .22s var(--ease), border-color .22s var(--ease), box-shadow .22s var(--ease), transform .12s var(--ease);
+    }
+    .btn:active { transform: translateY(1px) scale(.99); }
+
+    /* primary: solid, with an inset invitation-card rule that draws in on hover */
+    .btn-rust { background: var(--peacock); color: #fff; box-shadow: inset 0 0 0 0 var(--champagne); }
+    .btn-rust:hover, a:focus-visible > .btn-rust { background: var(--peacock-deep); box-shadow: inset 0 0 0 3px var(--peacock-deep), inset 0 0 0 4px rgba(229, 207, 164, .75); }
+    .btn-sage { background: transparent; border-color: var(--peacock); color: var(--peacock); }
+    .btn-sage:hover { background: var(--peacock); color: #fff; }
+    .btn-outline-warm { border-color: var(--line-strong); }
+    .btn-outline-warm:hover { border-color: var(--peacock); color: var(--peacock); }
+
+    /* ==========================================================================
+       NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--nav-height);
+      background: rgba(253, 253, 252, 0.94);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid transparent;
+      z-index: 1000;
+      transition: transform .4s var(--ease), border-color .25s, box-shadow .25s;
+    }
+    .site-header.header-hidden { transform: translateY(-100%); }
+    .site-header.header-scrolled { border-bottom-color: var(--line); box-shadow: 0 10px 30px -22px rgba(7, 31, 29, .45); }
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      max-width: calc(var(--max-width) + 2 * var(--gutter));
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+    .brand-group { display: flex; align-items: center; gap: 12px; }
+    .logo-placeholder-box { width: 40px; height: 40px; border-radius: 6px; overflow: hidden; flex-shrink: 0; }
+    .logo-placeholder-box span { display: block; }
+    .brand-logo-img { width: 40px; height: 40px; object-fit: cover; }
+    .brand-name { font-family: var(--font-display); font-size: 1.28rem; letter-spacing: .09em; line-height: 1; }
+
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .btn-sign-in {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 12px;
+      font-size: .9375rem;
+      font-weight: 500;
+      background-image: linear-gradient(var(--brass), var(--brass));
+      background-repeat: no-repeat;
+      background-position: 12px calc(100% - 7px);
+      background-size: 0 1px;
+      transition: background-size .25s var(--ease), color .2s;
+    }
+    .btn-sign-in:hover { color: var(--peacock); background-size: calc(100% - 24px) 1px; }
+    .btn-sign-up-nav { min-height: 40px; padding: 0 20px; border-color: var(--peacock); color: var(--peacock); }
+    .btn-sign-up-nav:hover { background: var(--peacock); color: #fff; }
+
+    .nav-toggle-btn {
+      position: relative;
+      display: block;
+      width: 44px;
+      height: 44px;
+      margin-right: -10px;
+      border-radius: var(--radius);
+      transition: background-color .2s;
+      z-index: 1010;
+    }
+    .nav-toggle-btn:hover { background: rgba(18, 82, 76, .07); }
+    .nav-toggle-btn span {
+      position: absolute;
+      left: 11px;
+      width: 22px;
+      height: 1.5px;
+      background: var(--ink);
+      transition: transform .3s var(--ease), opacity .2s, width .25s var(--ease);
+    }
+    .nav-toggle-btn span:nth-child(1) { top: 15px; }
+    .nav-toggle-btn span:nth-child(2) { top: 21.5px; width: 15px; left: 18px; }
+    .nav-toggle-btn span:nth-child(3) { top: 28px; }
+    .nav-toggle-btn:hover span:nth-child(2) { width: 22px; left: 11px; }
+    .nav-toggle-btn.active span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-toggle-btn.active span:nth-child(2) { opacity: 0; }
+    .nav-toggle-btn.active span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .nav-dropdown-overlay {
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      width: 100%;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 30px 50px -30px rgba(7, 31, 29, .35);
+      transition: max-height .45s var(--ease), opacity .25s, visibility .25s;
+      z-index: 999;
+    }
+    .nav-dropdown-overlay.open {
+      max-height: calc(100vh - var(--nav-height));
+      max-height: calc(100dvh - var(--nav-height));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      opacity: 1;
+      visibility: visible;
+    }
+    .nav-dropdown-inner {
+      max-width: calc(var(--max-width) + 2 * var(--gutter));
+      margin: 0 auto;
+      padding: 32px var(--gutter) 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px 48px;
+    }
+    .nav-group-title, .footer-subnav-group-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-links-list a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 36px;
+      font-size: .9375rem;
+      color: var(--muted);
+    }
+    .nav-links-list a::before { content: ''; width: 0; height: 1px; background: var(--brass); margin-right: -10px; transition: width .22s var(--ease), margin .22s var(--ease); }
+    .nav-links-list a:hover, .nav-links-list a:focus-visible { color: var(--ink); }
+    .nav-links-list a:hover::before, .nav-links-list a:focus-visible::before { width: 14px; margin-right: 0; }
+    .nav-auth-mobile { display: none; }
+
+    /* ==========================================================================
+       SHARED IMAGE TREATMENT (white artwork backgrounds melt into the page)
+       ========================================================================== */
+    .landing-fluid-img { width: 100%; height: auto; object-fit: contain; filter: brightness(1.025); mix-blend-mode: multiply; }
+    img:not([src]), img[src=""] { opacity: 0; visibility: hidden; pointer-events: none; }
+    .hero-art-container, .chaos-visual-container, .peace-visual-container { width: 100%; display: flex; align-items: center; justify-content: center; }
+
+    /* ==========================================================================
+       HERO
+       ========================================================================== */
+    .hero-section { padding: calc(var(--nav-height) + clamp(24px, 4vw, 48px)) 0 clamp(40px, 5vw, 64px); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(32px, 4vw, 56px); }
+    .hero-headline { font-size: clamp(2.15rem, 1.15rem + 2.65vw, 3.6rem); line-height: 1.08; letter-spacing: -0.015em; margin-bottom: 28px; }
+    .hero-subheadline { display: flex; align-items: center; gap: 14px; font-family: var(--font-display); font-size: clamp(1.1rem, .9rem + .6vw, 1.35rem); color: var(--brass-ink); margin-bottom: 14px; }
+    .hero-subheadline::before { content: ''; width: 40px; height: 1px; background: var(--brass); flex-shrink: 0; }
+    .hero-copy { font-size: 1.0625rem; line-height: 1.7; color: var(--muted); max-width: 44ch; margin-bottom: 32px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+    .hero-ctas .btn { min-height: 48px; padding: 0 32px; }
+    .hero-mission-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: .9375rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--brass);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 6px;
+      transition: color .2s, text-underline-offset .2s var(--ease);
+    }
+    .hero-mission-link:hover { color: var(--peacock); text-underline-offset: 9px; }
+    .hero-main-img { max-height: min(600px, calc(100svh - var(--nav-height) - 120px)); min-height: 320px; }
+
+    /* ==========================================================================
+       MARQUEE
+       ========================================================================== */
+    .marquee-strip { width: 100%; overflow: hidden; padding: 13px 0; background: var(--night); color: var(--champagne); }
+    .marquee-track { display: flex; width: max-content; animation: marquee-scroll linear infinite; }
+    .marquee-group { display: flex; flex-shrink: 0; }
+    .marquee-item { white-space: nowrap; font-family: var(--font-display); font-size: 1rem; letter-spacing: .04em; line-height: 1.4; }
+    .marquee-item::after { content: '✦'; margin: 0 32px; font-size: .6rem; vertical-align: middle; color: var(--brass); }
+    @keyframes marquee-scroll { to { transform: translate3d(-50%, 0, 0); } }
+
+    /* ==========================================================================
+       CHAOS
+       ========================================================================== */
+    .chaos-section { padding: var(--section-y) 0; }
+    .chaos-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: clamp(32px, 5vw, 72px); }
+    .chaos-main-img { max-height: 500px; }
+    .chaos-bullet-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; margin-top: 32px; }
+    .chaos-bullet-item {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line-strong);
+      font-size: .9688rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .chaos-arrow { color: var(--lotus); font-size: .65rem; }
+
+    /* ==========================================================================
+       PEACE
+       ========================================================================== */
+    .peace-section { padding: clamp(48px, 6vw, 80px) 0; background: var(--mist); }
+    .peace-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(32px, 5vw, 72px); }
+    .peace-section .section-title { font-size: clamp(2.1rem, 1.2rem + 2.4vw, 3.3rem); line-height: 1.12; margin-bottom: 0; }
+    .peace-content-col a { display: inline-block; margin-top: 32px; border-radius: var(--radius); }
+    .peace-main-img { max-height: 540px; }
+
+    /* ==========================================================================
+       COORDINATION
+       ========================================================================== */
+    .coordination-section { padding: var(--section-y) 0; }
+    .coordination-header { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 6vw, 96px); align-items: end; margin-bottom: clamp(40px, 5vw, 60px); }
+    .coordination-header .section-title { grid-row: span 2; margin: 0; max-width: 15ch; }
+    .coordination-header .section-desc { text-align: left; margin: 0; }
+    .coordination-cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 36px); }
+    .coord-card { display: flex; flex-direction: column; }
+    .coord-img-box { position: relative; width: 100%; aspect-ratio: 7 / 5; overflow: hidden; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); margin-bottom: 22px; }
+    .coord-card-img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+    .coord-card:hover .coord-card-img { transform: scale(1.035); }
+    .coord-card-title { position: relative; font-family: var(--font-display); font-size: 1.25rem; letter-spacing: .08em; padding-bottom: 14px; margin-bottom: 6px; border-bottom: 1px solid var(--line-strong); }
+    .coord-card-title::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 40px; height: 2px; background: var(--brass); transition: width .5s var(--ease); }
+    .coord-card:hover .coord-card-title::after { width: 100%; }
+    .coord-bullet-item { padding: 11px 0; font-size: .9375rem; line-height: 1.5; color: var(--muted); border-bottom: 1px solid var(--line); }
+    .coord-bullet-item:last-child { border-bottom: 0; }
+
+    /* hidden until an image URL is added to its <img src=""> */
+    .host-hub-preview-banner { margin-top: 48px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+    .host-hub-preview-banner:has(img[src=""]) { display: none; }
+    .host-hub-banner-img { width: 100%; max-height: 380px; object-fit: cover; }
+
+    /* ==========================================================================
+       TAILORED
+       ========================================================================== */
+    .tailored-section { padding: var(--section-y) 0; background: var(--mist); }
+    .tailored-section .container { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+    .tailored-section .section-title { text-align: left; margin: 0; max-width: 11ch; }
+    .tailored-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+    .tailored-card {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      column-gap: 18px;
+      align-content: start;
+      padding: 28px 0 32px;
+      border-top: 1px solid var(--line-strong);
+    }
+    .tailored-icon-box { grid-row: span 2; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 22px 22px var(--radius) var(--radius); border: 1px solid var(--brass); color: var(--peacock); transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s; }
+    .tailored-icon-box svg { width: 22px; height: 22px; }
+    .tailored-card:hover .tailored-icon-box { background: var(--peacock); border-color: var(--peacock); color: var(--champagne); }
+    .tailored-icon-img { width: 26px; height: 26px; object-fit: contain; }
+    .tailored-card-title { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; line-height: 1.3; margin-bottom: 6px; }
+    .tailored-card-desc { font-size: .9375rem; line-height: 1.6; color: var(--muted); }
+
+    /* ==========================================================================
+       PROCESS (a true sequence, so the numbers stay)
+       ========================================================================== */
+    .process-section { padding: var(--section-y) 0; }
+    .process-section .section-title { margin-bottom: 8px; }
+    .process-steps-wrapper { position: relative; margin-top: 56px; }
+    .process-steps-grid { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .process-connector-line { position: absolute; top: 36px; left: 16.66%; right: 16.66%; height: 1px; background: var(--brass); opacity: .6; }
+    .step-item { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .step-badge-circle {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      border: 1px solid var(--brass);
+      box-shadow: 0 0 0 8px var(--paper);
+      transition: transform .3s var(--ease);
+    }
+    .step-item:hover .step-badge-circle { transform: translateY(-3px); }
+    .step-badge-circle svg { width: 28px; height: 28px; }
+    .step-badge-img { width: 34px; height: 34px; object-fit: contain; border-radius: 50%; }
+    .step-badge-sage { background: var(--paper); color: var(--peacock); }
+    .step-badge-rust { background: var(--peacock); border-color: var(--peacock); color: var(--champagne); }
+    .step-number-pill {
+      position: absolute;
+      top: -4px;
+      right: -6px;
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--champagne);
+      color: var(--night);
+      font-size: .8125rem;
+      font-weight: 700;
+      box-shadow: 0 0 0 3px var(--paper);
+    }
+    .step-title { font-family: var(--font-display); font-weight: 400; font-size: 1.35rem; line-height: 1.3; margin-bottom: 8px; }
+    .step-desc { font-size: .9375rem; color: var(--muted); max-width: 30ch; }
+
+    /* ==========================================================================
+       TESTIMONIALS (one lead story, two supporting)
+       ========================================================================== */
+    .testimonials-section { padding: var(--section-y) 0; background: var(--peacock-deep); color: var(--on-dark); }
+    .testimonials-section .section-title { text-align: left; margin-bottom: 10px; }
+    .testimonials-section .section-desc { text-align: left; margin: 0; color: var(--on-dark-muted); }
+    .testimonials-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: clamp(32px, 6vw, 88px); margin-top: 48px; border-top: 1px solid rgba(229, 207, 164, .3); }
+    .testimonial-card { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 32px 0; }
+    .testimonial-card:first-child { grid-row: span 2; justify-content: flex-start; gap: 36px; padding-top: 40px; }
+    .testimonial-card:last-child { border-top: 1px solid rgba(229, 207, 164, .22); padding-bottom: 0; }
+    .testimonial-quote { font-size: 1rem; line-height: 1.75; color: #DCE7E4; text-wrap: pretty; }
+    .testimonial-card:first-child .testimonial-quote { font-family: var(--font-display); font-size: clamp(1.35rem, 1rem + 1.1vw, 1.9rem); line-height: 1.5; color: #fff; }
+    .testimonial-author-box { display: flex; align-items: center; gap: 14px; }
+    .author-avatar-placeholder {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid var(--brass);
+      color: var(--champagne);
+      font-family: var(--font-display);
+      font-size: .875rem;
+      letter-spacing: .04em;
+      transition: background-color .3s, color .3s;
+    }
+    .testimonial-card:hover .author-avatar-placeholder { background: var(--champagne); color: var(--night); }
+    .author-avatar-img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+    .author-name { font-weight: 600; font-size: .9375rem; line-height: 1.4; }
+    .author-role { font-size: .8125rem; color: var(--champagne); line-height: 1.5; }
+
+    /* ==========================================================================
+       FAQ
+       ========================================================================== */
+    .faq-section { padding: var(--section-y) 0; }
+    .faq-section .container { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+    .faq-section .section-title { text-align: left; margin: 0; max-width: 11ch; }
+    .faq-accordion-list { border-top: 1px solid var(--ink); }
+    .faq-item { border-bottom: 1px solid var(--line-strong); }
+    .faq-header { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 72px; padding: 18px 4px; text-align: left; font-size: 1.0625rem; font-weight: 500; line-height: 1.45; transition: color .2s, padding .25s var(--ease); }
+    .faq-header:hover { color: var(--peacock); padding-left: 10px; }
+    /* the script writes +/− into this span; the icon is drawn here so open = minus, closed = plus */
+    .faq-toggle-icon { position: relative; flex-shrink: 0; width: 32px; height: 32px; font-size: 0; border-radius: 50%; border: 1px solid var(--line-strong); color: var(--peacock); transition: background-color .25s, color .25s, border-color .25s; }
+    .faq-toggle-icon::before, .faq-toggle-icon::after { content: ''; position: absolute; top: 50%; left: 50%; width: 11px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); transition: transform .3s var(--ease); }
+    .faq-toggle-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+    .faq-header:hover .faq-toggle-icon { border-color: var(--peacock); }
+    .faq-item.active .faq-toggle-icon { background: var(--peacock); border-color: var(--peacock); color: #fff; }
+    .faq-item.active .faq-toggle-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+    .faq-body { max-height: 0; overflow: hidden; visibility: hidden; padding: 0 4px; transition: max-height .4s var(--ease), padding .3s var(--ease), visibility .4s; }
+    .faq-item.active .faq-body { max-height: 360px; visibility: visible; padding: 0 4px 24px; }
+    .faq-answer-text { max-width: 62ch; font-size: .9688rem; line-height: 1.75; color: var(--muted); }
+
+    /* ==========================================================================
+       FINAL CTA: a mandap arch
+       ========================================================================== */
+    .cta-banner-section { padding: 0 0 var(--section-y); }
+    .cta-banner-card {
+      position: relative;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: clamp(72px, 9vw, 112px) 28px clamp(48px, 6vw, 68px);
+      text-align: center;
+      background: var(--peacock);
+      color: #fff;
+      border-radius: 50% 50% var(--radius) var(--radius) / 42% 42% var(--radius) var(--radius);
+    }
+    .cta-banner-card::before { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(229, 207, 164, .6); border-radius: inherit; pointer-events: none; }
+    .cta-banner-card::after { content: '✦'; position: absolute; top: 34px; left: 50%; transform: translateX(-50%); color: var(--champagne); font-size: .9rem; }
+    .cta-banner-title { position: relative; font-size: var(--h2); line-height: 1.2; max-width: 17ch; margin: 0 auto 30px; }
+    .cta-banner-card a { position: relative; z-index: 1; display: inline-block; border-radius: var(--radius); }
+    .cta-banner-btn { min-height: 48px; padding: 0 30px; background: var(--champagne); color: var(--night); }
+    .cta-banner-btn:hover, a:focus-visible > .cta-banner-btn { background: #F2E2BF; box-shadow: inset 0 0 0 3px #F2E2BF, inset 0 0 0 4px rgba(7, 31, 29, .4); }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer { background: var(--night); color: var(--on-dark); padding: clamp(56px, 7vw, 80px) 0 32px; }
+    .footer-columns-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 52px; }
+    .footer-brand-title { font-family: var(--font-display); font-size: 1.75rem; letter-spacing: .09em; line-height: 1.2; color: var(--champagne); margin-bottom: 10px; }
+    .footer-tagline { font-size: .9375rem; color: var(--on-dark-muted); max-width: 28ch; }
+    .footer-nav-list a { display: inline-block; padding: 5px 0; font-size: .9063rem; line-height: 1.5; color: var(--on-dark-muted); }
+    .footer-nav-list a:hover { color: var(--champagne); }
+    .footer-columns-grid .footer-nav-list a { color: var(--on-dark); }
+    .footer-columns-grid .footer-nav-list a:hover { color: var(--champagne); }
+    .footer-nav-list .whatsapp-support-link { display: block; margin-top: 8px; }
+    .whatsapp-support-link span { text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 4px; }
+    .whatsapp-support-link svg { display: inline-block; width: 18px; height: 18px; margin-left: 4px; vertical-align: -4px; }
+    .footer-subnav-section { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding-top: 40px; margin-bottom: 40px; border-top: 1px solid rgba(229, 207, 164, .2); }
+    .footer-subnav-group-title { border: 0; padding: 0; margin-bottom: 10px; color: var(--champagne); }
+    .footer-bottom-bar { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 32px; padding-top: 24px; border-top: 1px solid rgba(229, 207, 164, .2); }
+    .social-links-row { display: flex; gap: 8px; }
+    .social-icon-link { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgba(229, 207, 164, .3); transition: background-color .22s, color .22s, border-color .22s; }
+    .social-icon-link svg { width: 18px; height: 18px; }
+    .social-icon-link:hover { background: var(--champagne); border-color: var(--champagne); color: var(--night); }
+    .footer-copyright { font-size: .8125rem; color: var(--on-dark-muted); }
+
+    /* ==========================================================================
+       BACKGROUND (parallax layer, shows once background.jpg exists)
+       ========================================================================== */
+    .site-bg {
+      position: fixed;
+      top: -40px;
+      left: -40px;
+      width: calc(100% + 80px);
+      height: calc(100vh + 80px);
+      height: calc(100lvh + 80px);
+      z-index: -1;
+      background: url('background.jpg') center / cover no-repeat;
+      filter: blur(6px);
+      pointer-events: none;
+      will-change: transform;
+    }
+    .site-bg::after { content: ''; position: absolute; inset: 0; background: rgba(253, 253, 252, 0.9); }
+
+    /* ==========================================================================
+       RESPONSIVE
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .nav-actions > .btn-sign-in,
+      .nav-actions > .btn-sign-up-nav { display: none; }
+      .nav-auth-mobile { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; }
+      .footer-columns-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* tablet */
+    @media (max-width: 960px) {
+      .hero-grid, .chaos-grid, .peace-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+      .hero-content-col { max-width: 600px; }
+      .hero-main-img { max-height: 520px; min-height: 0; }
+
+      .coordination-header { display: block; }
+      .coordination-header .section-title { max-width: 18ch; margin-bottom: 18px; }
+      .coordination-cards-grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+      .coord-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; align-content: start; }
+      .coord-img-box { grid-row: span 2; align-self: start; margin: 0; }
+
+      .tailored-section .container, .faq-section .container { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+      .tailored-section .section-title, .faq-section .section-title { max-width: none; }
+
+      .testimonials-grid { grid-template-columns: minmax(0, 1fr); }
+      .testimonial-card:first-child { grid-row: auto; border-bottom: 1px solid rgba(229, 207, 164, .22); }
+    }
+
+    /* phone */
+    @media (max-width: 640px) {
+      :root { --nav-height: 64px; }
+      body { font-size: .9688rem; }
+      .brand-name { font-size: 1.12rem; }
+      .logo-placeholder-box, .brand-logo-img { width: 36px; height: 36px; }
+      .hero-headline { margin-bottom: 20px; }
+      .hero-subheadline::before { width: 24px; }
+      .hero-copy { margin-bottom: 24px; }
+
+      .coord-card { display: flex; }
+      .coord-img-box { margin-bottom: 18px; }
+
+      .tailored-grid { grid-template-columns: minmax(0, 1fr); }
+      .tailored-card { padding: 22px 0; }
+
+      .process-connector-line { top: 8px; bottom: 40px; left: 28px; right: auto; width: 1px; height: auto; }
+      .process-steps-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+      .step-item { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 22px; align-content: start; text-align: left; }
+      .step-badge-circle { grid-row: span 2; width: 56px; height: 56px; margin: 0; box-shadow: 0 0 0 5px var(--paper); }
+      .step-badge-circle svg { width: 23px; height: 23px; }
+      .step-number-pill { width: 22px; height: 22px; font-size: .75rem; }
+      .step-title { font-size: 1.2rem; }
+
+      .cta-banner-card { border-radius: 50% 50% var(--radius) var(--radius) / 22% 22% var(--radius) var(--radius); }
+
+      .footer-columns-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+      .footer-columns-grid > :first-child, .footer-columns-grid > :last-child { grid-column: 1 / -1; }
+      .footer-subnav-section { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .footer-bottom-bar { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 380px) {
+      .chaos-bullet-list { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .site-bg { transform: none !important; }
+    }
+  </style>
 </head>
 <body>
-<header class="site-header" id="siteHeader">
-<div class="nav-container">
-<a href="https://adhar0226-ship-it.github.io/NoWorries/" class="brand-group" aria-label="NOWORRIES Home"><img src="https://adhar0226-ship-it.github.io/NoWorries/assets/logo/NoWorries.png" alt="" class="brand-logo-img"><span class="brand-name">NOWORRIES</span></a>
-<div class="nav-actions">
-<a href="https://adhar0226-ship-it.github.io/NoWorries/onboarding/" class="btn-sign-in">Sign In</a>
-<a href="https://adhar0226-ship-it.github.io/NoWorries/onboarding/" class="btn btn-sign-up-nav">Sign Up</a>
-<button class="nav-toggle-btn" id="navToggleBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navDropdownOverlay"><span></span><span></span><span></span></button>
-</div></div>
-<div class="nav-dropdown-overlay" id="navDropdownOverlay"><div class="nav-dropdown-inner">
-<div class="nav-auth-mobile"><a href="https://adhar0226-ship-it.github.io/NoWorries/onboarding/" class="btn-sign-in">Sign In</a><a href="https://adhar0226-ship-it.github.io/NoWorries/onboarding/" class="btn btn-sign-up-nav">Sign Up</a></div>
-<div><div class="nav-group-title">Explore</div><ul class="nav-links-list"><li><a href="https://adhar0226-ship-it.github.io/NoWorries/">Home</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/contact/">Contact Us</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/mission/">Our Mission</a></li></ul></div>
-<div><div class="nav-group-title">Portals &amp; Entry</div><ul class="nav-links-list"><li><a href="https://adhar0226-ship-it.github.io/NoWorries/host/">Host Portal (Create &amp; Manage)</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/guest/">Guest Portal (RSVP &amp; Diet)</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/caterer/">Caterer Portal (Kitchen Live)</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/workflow/">How NoWorries Works??</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/qr-code/">QR Access</a></li></ul></div>
-<div><div class="nav-group-title">Legal &amp; Security</div><ul class="nav-links-list"><li><a href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/privacy-policy/">Privacy Policy</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/terms-and-conditions/">Terms and Conditions</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/refund-policy/">Refund Policy</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/cookie-policy/">Cookie Policy</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/legal-disclosures/">Other Legal Disclosures</a></li></ul></div>
-</div></div>
-</header>
-<main>
-<section class="masthead"><div class="container">
-<div><p class="kicker">The NOWORRIES Register</p><h1>Legal &amp; Policies, Plainly Kept.</h1><p class="lead">Every document that shapes how Hosts, Guests and Caterers use NOWORRIES, gathered in one place.</p></div>
-<nav aria-label="Documents"><ul class="contents"><li><a href="#privacy">Privacy Policy</a></li><li><a href="#terms">Terms &amp; Conditions</a></li><li><a href="#refund">Refund &amp; Cancellation Policy</a></li><li><a href="#cookie">Cookie Policy</a></li><li><a href="#disclaimer">Disclaimer</a></li><li><a href="#contact">Contact / Legal Enquiries</a></li><li><a href="#other">Other Legal Disclosures</a></li></ul></nav>
-</div></section>
-<div class="band-rule">✦ &nbsp; Privacy · Terms · Refunds · Cookies · Disclosures &nbsp; ✦</div>
-<section class="doc item mist" id="privacy" aria-labelledby="privacy-title"><div class="container split"><a class="art" href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/privacy-policy/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 360" role="img" aria-label="A latticed palace window secured with a lock"><path class="c o" d="M130 320V150C130 100 185 92 205 70c15-14 28-20 35-36 7 16 20 22 35 36 20 22 75 30 75 80v170Z"/><defs><clipPath id="win"><path d="M152 300V158c0-40 40-42 60-62 12-12 22-18 28-30 6 12 16 18 28 30 20 20 60 22 60 62v142Z"/></clipPath></defs><path class="d" d="M152 300V158c0-40 40-42 60-62 12-12 22-18 28-30 6 12 16 18 28 30 20 20 60 22 60 62v142Z"/><g clip-path="url(#win)"><path class="ln" d="M60 100 l150 190 M210 100 l-150 190"/><path class="ln" d="M96 100 l150 190 M246 100 l-150 190"/><path class="ln" d="M132 100 l150 190 M282 100 l-150 190"/><path class="ln" d="M168 100 l150 190 M318 100 l-150 190"/><path class="ln" d="M204 100 l150 190 M354 100 l-150 190"/><path class="ln" d="M240 100 l150 190 M390 100 l-150 190"/><path class="ln" d="M276 100 l150 190 M426 100 l-150 190"/><path class="ln" d="M312 100 l150 190 M462 100 l-150 190"/></g><g class="fx up"><path fill="none" stroke="var(--champagne)" stroke-width="12" d="M214 204v-24a26 26 0 0 1 52 0v24"/><rect class="p o" x="196" y="198" width="88" height="70" rx="4"/><circle class="k" cx="240" cy="226" r="10"/><path class="k" d="m235 230-4 22h18l-4-22Z"/></g><rect class="k o" x="108" y="300" width="264" height="14" rx="2"/><rect class="d o" x="126" y="314" width="228" height="12" rx="2"/><path class="lk" d="M30 326h420"/><g transform="translate(86 300)"><circle class="c o" cx="0" cy="-13.64" r="9.9" transform="rotate(0)"/><circle class="c o" cx="0" cy="-13.64" r="9.9" transform="rotate(45)"/><circle class="c o" cx="0" cy="-13.64" r="9.9" transform="rotate(90)"/><circle class="c o" cx="0" cy="-13.64" r="9.9" transform="rotate(135)"/><circle class="c o" cx="0" cy="-13.64" r="9.9" transform="rotate(180)"/><circle class="c o" cx="0" cy="-13.64" r="9.9" transform="rotate(225)"/><circle class="c o" cx="0" cy="-13.64" r="9.9" transform="rotate(270)"/><circle class="c o" cx="0" cy="-13.64" r="9.9" transform="rotate(315)"/><circle class="b o" r="9.9"/></g><g transform="translate(394 300)"><circle class="c o" cx="0" cy="-13.64" r="9.9" transform="rotate(0)"/><circle class="c o" cx="0" cy="-13.64" r="9.9" transform="rotate(45)"/><circle class="c o" cx="0" cy="-13.64" r="9.9" transform="rotate(90)"/><circle class="c o" cx="0" cy="-13.64" r="9.9" transform="rotate(135)"/><circle class="c o" cx="0" cy="-13.64" r="9.9" transform="rotate(180)"/><circle class="c o" cx="0" cy="-13.64" r="9.9" transform="rotate(225)"/><circle class="c o" cx="0" cy="-13.64" r="9.9" transform="rotate(270)"/><circle class="c o" cx="0" cy="-13.64" r="9.9" transform="rotate(315)"/><circle class="b o" r="9.9"/></g><g transform="translate(62 314)"><circle class="c o" cx="0" cy="-8.06" r="5.8500000000000005" transform="rotate(0)"/><circle class="c o" cx="0" cy="-8.06" r="5.8500000000000005" transform="rotate(45)"/><circle class="c o" cx="0" cy="-8.06" r="5.8500000000000005" transform="rotate(90)"/><circle class="c o" cx="0" cy="-8.06" r="5.8500000000000005" transform="rotate(135)"/><circle class="c o" cx="0" cy="-8.06" r="5.8500000000000005" transform="rotate(180)"/><circle class="c o" cx="0" cy="-8.06" r="5.8500000000000005" transform="rotate(225)"/><circle class="c o" cx="0" cy="-8.06" r="5.8500000000000005" transform="rotate(270)"/><circle class="c o" cx="0" cy="-8.06" r="5.8500000000000005" transform="rotate(315)"/><circle class="b o" r="5.8500000000000005"/></g><path class="b" transform="translate(78 100) scale(1)" d="M0-9 2.2-2.2 9 0 2.2 2.2 0 9-2.2 2.2-9 0-2.2-2.2Z"/><path class="b" transform="translate(410 140) scale(0.7)" d="M0-9 2.2-2.2 9 0 2.2 2.2 0 9-2.2 2.2-9 0-2.2-2.2Z"/><path class="b" transform="translate(390 70) scale(1.2)" d="M0-9 2.2-2.2 9 0 2.2 2.2 0 9-2.2 2.2-9 0-2.2-2.2Z"/></svg></a><div><h2 id="privacy-title">Privacy Policy</h2>
-<p class="desc">What we collect, why we collect it, who can see it and the choices you have.</p>
-<a class="btn btn-rust " href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/privacy-policy/">Read Privacy Policy</a></div></div></section><section class="doc item " id="terms" aria-labelledby="terms-title"><div class="container split flip"><div><h2 id="terms-title">Terms &amp; Conditions</h2>
-<p class="desc">The rules for using NOWORRIES as a Host, Guest or Caterer.</p>
-<a class="btn btn-rust " href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/terms-and-conditions/">Read Terms &amp; Conditions</a></div><a class="art" href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/terms-and-conditions/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 360" role="img" aria-label="An unrolled agreement scroll with a wax seal and pen"><rect class="k" x="70" y="46" width="300" height="270" rx="4" opacity=".12"/><path class="p o" d="M112 60h232v240H112Z"/><rect class="c o" x="96" y="42" width="264" height="30" rx="15"/><rect class="c o" x="96" y="290" width="264" height="30" rx="15"/><circle class="b o" cx="96" cy="57" r="9"/><circle class="b o" cx="360" cy="57" r="9"/><circle class="b o" cx="96" cy="305" r="9"/><circle class="b o" cx="360" cy="305" r="9"/><path class="k" transform="translate(228 102) scale(1.1)" d="M0-9 2.2-2.2 9 0 2.2 2.2 0 9-2.2 2.2-9 0-2.2-2.2Z"/><path class="lk" d="M142 130h172"/><path class="lk" d="M142 150h150"/><path class="lk" d="M142 170h172"/><path class="lk" d="M142 190h118"/><path class="ln" d="M142 254h96"/><path class="lk" d="M148 246c10-22 18-20 16-4s12-14 20-8 8 14 18 2 14 2 28-2"/><g class="fx down"><path class="t o" d="m288 250-14 52 18-10 10 18 8-54Z"/><circle class="t o" cx="298" cy="244" r="28"/><circle class="lc" cx="298" cy="244" r="18"/><path class="c" transform="translate(298 244) scale(1)" d="M0-9 2.2-2.2 9 0 2.2 2.2 0 9-2.2 2.2-9 0-2.2-2.2Z"/></g><g class="fx up"><path class="k o" d="M424 52c-34 24-62 66-74 112l16 8c30-34 52-74 58-120Z"/><path class="c o" d="m350 164-14 42 30-34Z"/><path class="lc" d="M414 70c-22 30-40 58-52 92"/></g></svg></a></div></section><div class="pair-wrap mist"><div class="container pair"><section class="doc item" id="refund" aria-labelledby="refund-title"><a class="art" href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/refund-policy/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 360" role="img" aria-label="A calendar date with coins returning along a circular arrow"><circle class="c" cx="240" cy="180" r="142" opacity=".45"/><rect class="p o" x="150" y="92" width="150" height="160" rx="4"/><path class="k o" d="M150 96a4 4 0 0 1 4-4h142a4 4 0 0 1 4 4v34H150Z"/><path class="o" fill="none" d="M185 76v32M265 76v32"/><rect class="c" x="168" y="148" width="20" height="18" rx="2"/><rect class="c" x="168" y="178" width="20" height="18" rx="2"/><rect class="c" x="168" y="208" width="20" height="18" rx="2"/><rect class="c" x="199" y="148" width="20" height="18" rx="2"/><rect class="c" x="199" y="178" width="20" height="18" rx="2"/><rect class="c" x="199" y="208" width="20" height="18" rx="2"/><rect class="c" x="230" y="148" width="20" height="18" rx="2"/><rect class="t" x="230" y="178" width="20" height="18" rx="2"/><rect class="c" x="230" y="208" width="20" height="18" rx="2"/><rect class="c" x="261" y="148" width="20" height="18" rx="2"/><rect class="c" x="261" y="178" width="20" height="18" rx="2"/><rect class="c" x="261" y="208" width="20" height="18" rx="2"/><g class="fx side"><path fill="none" stroke="var(--peacock)" stroke-width="7" stroke-linecap="round" d="M338 98a128 128 0 0 1-6 174M142 274a128 128 0 0 1-4-170"/><path class="k" d="m318 264 30-4-8 30ZM154 108l-30 8 6-31Z"/></g><ellipse class="b o" cx="320" cy="302" rx="78" ry="18"/><ellipse class="c o" cx="320" cy="297" rx="62" ry="11"/><g class="fx up"><ellipse class="c o" cx="300" cy="291" rx="24" ry="9"/><ellipse class="c o" cx="302" cy="280" rx="24" ry="9"/><ellipse class="c o" cx="298" cy="269" rx="24" ry="9"/><ellipse class="c o" cx="345" cy="291" rx="24" ry="9"/><ellipse class="c o" cx="343" cy="280" rx="24" ry="9"/><circle class="c o" cx="332" cy="232" r="24"/><circle class="lk" cx="332" cy="232" r="16"/><path class="lk" d="M325 224h15M325 230h15M327 224c12 0 12 12 0 12l11 8"/></g><path class="b" transform="translate(90 300) scale(1)" d="M0-9 2.2-2.2 9 0 2.2 2.2 0 9-2.2 2.2-9 0-2.2-2.2Z"/><path class="b" transform="translate(398 60) scale(1.2)" d="M0-9 2.2-2.2 9 0 2.2 2.2 0 9-2.2 2.2-9 0-2.2-2.2Z"/></svg></a><h2 id="refund-title">Refund &amp; Cancellation Policy</h2>
-<p class="desc">How cancellations and refunds are handled.</p>
-<a class="btn btn-rust " href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/refund-policy/">Read Refund Policy</a></section><section class="doc item" id="cookie" aria-labelledby="cookie-title"><a class="art" href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/cookie-policy/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 360" role="img" aria-label="A bitten biscuit beside adjustable preference switches"><ellipse class="k" cx="170" cy="286" rx="132" ry="20" opacity=".14"/><path class="c o" d="M170 70a104 104 0 1 0 104 112 28 28 0 0 1-34-34 30 30 0 0 1-34-40 30 30 0 0 1-36-38Z"/><circle class="ln" cx="162" cy="180" r="78" stroke-dasharray="3 9"/><ellipse class="k o" cx="128" cy="134" rx="13" ry="8" transform="rotate(-30 128 134)"/><ellipse class="k o" cx="190" cy="190" rx="13" ry="8" transform="rotate(35 190 190)"/><ellipse class="b o" cx="116" cy="208" rx="13" ry="8" transform="rotate(20 116 208)"/><ellipse class="k o" cx="168" cy="242" rx="13" ry="8" transform="rotate(-15 168 242)"/><ellipse class="b o" cx="222" cy="224" rx="13" ry="8" transform="rotate(-50 222 224)"/><ellipse class="t o" cx="160" cy="166" rx="13" ry="8" transform="rotate(60 160 166)"/><g class="fx up"><circle class="c o" cx="262" cy="104" r="11"/><circle class="c o" cx="236" cy="72" r="7"/><circle class="b o" cx="288" cy="136" r="6"/></g><rect class="p o" x="312" y="170" width="132" height="46" rx="4"/><path class="lk" d="M326 193h40"/><rect class="k o" x="388" y="183" width="42" height="20" rx="10"/><circle class="c fx side" cx="417" cy="193" r="7"/><rect class="p o" x="312" y="226" width="132" height="46" rx="4"/><path class="lk" d="M326 249h40"/><rect class="p o" x="388" y="239" width="42" height="20" rx="10"/><circle class="b fx " cx="398" cy="249" r="7"/><rect class="p o" x="312" y="282" width="132" height="46" rx="4"/><path class="lk" d="M326 305h40"/><rect class="k o" x="388" y="295" width="42" height="20" rx="10"/><circle class="c fx side" cx="417" cy="305" r="7"/><path class="b" transform="translate(400 80) scale(1.2)" d="M0-9 2.2-2.2 9 0 2.2 2.2 0 9-2.2 2.2-9 0-2.2-2.2Z"/><path class="b" transform="translate(52 92) scale(0.8)" d="M0-9 2.2-2.2 9 0 2.2 2.2 0 9-2.2 2.2-9 0-2.2-2.2Z"/></svg></a><h2 id="cookie-title">Cookie Policy</h2>
-<p class="desc">How cookies and similar browser storage are used on NOWORRIES.</p>
-<a class="btn btn-rust " href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/cookie-policy/">Read Cookie Policy</a></section></div></div><section class="doc item dark" id="disclaimer" aria-labelledby="disclaimer-title"><div class="container split flip"><div><h2 id="disclaimer-title">Disclaimer</h2>
-<p class="desc">The limits of the information and services provided on NOWORRIES.</p>
-<a class="btn btn-rust cta-banner-btn" href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/disclaimer/">Read Disclaimer</a></div><a class="art" href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/disclaimer/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 360" role="img" aria-label="A lit oil lamp casting light"><g class="fx up"><path class="lc" d="M240 80 v-28" transform="rotate(-105 240 150)"/><path class="lc" d="M240 80 v-28" transform="rotate(-84 240 150)"/><path class="lc" d="M240 80 v-28" transform="rotate(-63 240 150)"/><path class="lc" d="M240 80 v-28" transform="rotate(-42 240 150)"/><path class="lc" d="M240 80 v-28" transform="rotate(-21 240 150)"/><path class="lc" d="M240 80 v-28" transform="rotate(0 240 150)"/><path class="lc" d="M240 80 v-28" transform="rotate(21 240 150)"/><path class="lc" d="M240 80 v-28" transform="rotate(42 240 150)"/><path class="lc" d="M240 80 v-28" transform="rotate(63 240 150)"/><path class="lc" d="M240 80 v-28" transform="rotate(84 240 150)"/><path class="lc" d="M240 80 v-28" transform="rotate(105 240 150)"/></g><circle class="lc" cx="240" cy="150" r="64" stroke-dasharray="2 8"/><g class="fx up"><path class="c" d="M240 88c8 28 38 42 34 72a34 34 0 0 1-68 0c-4-30 26-44 34-72Z"/><path class="t" d="M240 134c4 14 16 22 14 36a14 14 0 0 1-28 0c-2-14 10-22 14-36Z"/></g><path class="b" d="M118 204h244c-8 54-56 82-122 82s-114-28-122-82Z"/><ellipse class="c" cx="240" cy="204" rx="122" ry="17"/><ellipse class="n" cx="240" cy="204" rx="96" ry="8"/><path class="lc" d="M140 232c30 20 170 20 200 0"/><circle class="n" cx="162" cy="252" r="4"/><circle class="n" cx="188" cy="261" r="4"/><circle class="n" cx="214" cy="266" r="4"/><circle class="n" cx="240" cy="268" r="4"/><circle class="n" cx="266" cy="266" r="4"/><circle class="n" cx="292" cy="261" r="4"/><circle class="n" cx="318" cy="252" r="4"/><path class="c" d="M196 282h88l18 28H178Z"/><path class="lc" d="M60 326h360"/><path class="c" transform="translate(78 110) scale(1.1)" d="M0-9 2.2-2.2 9 0 2.2 2.2 0 9-2.2 2.2-9 0-2.2-2.2Z"/><path class="c" transform="translate(404 92) scale(0.8)" d="M0-9 2.2-2.2 9 0 2.2 2.2 0 9-2.2 2.2-9 0-2.2-2.2Z"/><path class="c" transform="translate(396 240) scale(1.2)" d="M0-9 2.2-2.2 9 0 2.2 2.2 0 9-2.2 2.2-9 0-2.2-2.2Z"/></svg></a></div></section><section class="doc" id="contact" aria-labelledby="contact-title"><div class="container"><div class="arch item"><a class="art" href="https://adhar0226-ship-it.github.io/NoWorries/contact/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 360 270" role="img" aria-label="A letter rising from an envelope with a lotus seal"><path class="d o" d="m70 130 110-82 110 82Z"/><g class="fx up"><rect class="p o" x="94" y="72" width="172" height="130" rx="4"/><path class="lk" d="M120 104h120M120 122h92M120 140h110"/></g><path class="c o" d="M70 130v118h220V130l-110 76Z"/><path class="o" fill="none" d="m70 248 82-62M290 248l-82-62"/><circle class="t o" cx="180" cy="210" r="21"/><path class="c" d="M180 197c7 7 7 14 0 21-7-7-7-14 0-21Zm-14 9c8 0 12 4 13 13-9 0-13-5-13-13Zm28 0c0 8-4 13-13 13 1-9 5-13 13-13Z"/><g transform="translate(52 244)"><circle class="c o" cx="0" cy="-9.92" r="7.2" transform="rotate(0)"/><circle class="c o" cx="0" cy="-9.92" r="7.2" transform="rotate(45)"/><circle class="c o" cx="0" cy="-9.92" r="7.2" transform="rotate(90)"/><circle class="c o" cx="0" cy="-9.92" r="7.2" transform="rotate(135)"/><circle class="c o" cx="0" cy="-9.92" r="7.2" transform="rotate(180)"/><circle class="c o" cx="0" cy="-9.92" r="7.2" transform="rotate(225)"/><circle class="c o" cx="0" cy="-9.92" r="7.2" transform="rotate(270)"/><circle class="c o" cx="0" cy="-9.92" r="7.2" transform="rotate(315)"/><circle class="b o" r="7.2"/></g><g transform="translate(308 244)"><circle class="c o" cx="0" cy="-9.92" r="7.2" transform="rotate(0)"/><circle class="c o" cx="0" cy="-9.92" r="7.2" transform="rotate(45)"/><circle class="c o" cx="0" cy="-9.92" r="7.2" transform="rotate(90)"/><circle class="c o" cx="0" cy="-9.92" r="7.2" transform="rotate(135)"/><circle class="c o" cx="0" cy="-9.92" r="7.2" transform="rotate(180)"/><circle class="c o" cx="0" cy="-9.92" r="7.2" transform="rotate(225)"/><circle class="c o" cx="0" cy="-9.92" r="7.2" transform="rotate(270)"/><circle class="c o" cx="0" cy="-9.92" r="7.2" transform="rotate(315)"/><circle class="b o" r="7.2"/></g><path class="c" transform="translate(48 84) scale(1)" d="M0-9 2.2-2.2 9 0 2.2 2.2 0 9-2.2 2.2-9 0-2.2-2.2Z"/><path class="c" transform="translate(314 100) scale(0.8)" d="M0-9 2.2-2.2 9 0 2.2 2.2 0 9-2.2 2.2-9 0-2.2-2.2Z"/></svg></a><h2 id="contact-title">Contact / Legal Enquiries</h2>
-<p class="desc">Have a question about a policy, your data or a legal matter? Write to us.</p>
-<a class="btn btn-rust cta-banner-btn" href="https://adhar0226-ship-it.github.io/NoWorries/contact/">Contact Us</a></div></div></section><section class="doc item mist" id="other" aria-labelledby="other-title"><div class="container"><div class="ledger"><a class="art" href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/legal-disclosures/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 360" role="img" aria-label="An open record register examined with a magnifying glass"><path class="k o" d="M42 96c70-26 136-18 186 12 50-30 116-38 186-12v200c-70-24-136-18-186 10-50-28-116-34-186-10Z"/><path class="p o" d="M58 86c64-22 124-14 170 18v186c-46-28-106-34-170-16ZM398 86c-64-22-124-14-170 18v186c46-28 106-34 170-16Z"/><path class="lk" d="M86 126c38-9 76-6 112 9"/><path class="ln" d="M258 135c36-15 74-18 112-9"/><path class="lk" d="M86 152c38-9 76-6 112 9"/><path class="ln" d="M258 161c36-15 74-18 112-9"/><path class="lk" d="M86 178c38-9 76-6 112 9"/><path class="ln" d="M258 187c36-15 74-18 112-9"/><path class="lk" d="M86 204c38-9 76-6 112 9"/><path class="ln" d="M258 213c36-15 74-18 112-9"/><path class="lk" d="M86 230c38-9 76-6 112 9"/><path class="ln" d="M258 239c36-15 74-18 112-9"/><path class="t o" d="M330 82v100l-14-14-14 18V84Z"/><g class="fx up"><path stroke="var(--night)" stroke-width="18" stroke-linecap="round" d="m362 262 62 62"/><path stroke="var(--brass)" stroke-width="10" stroke-linecap="round" d="m366 266 56 56"/><circle cx="326" cy="226" r="52" fill="var(--champagne)" fill-opacity=".55" stroke="var(--night)" stroke-width="10"/><circle class="ln" cx="326" cy="226" r="52" stroke-width="5"/><path class="k" transform="translate(326 226) scale(2)" d="M0-9 2.2-2.2 9 0 2.2 2.2 0 9-2.2 2.2-9 0-2.2-2.2Z"/></g><path class="b" transform="translate(66 44) scale(1)" d="M0-9 2.2-2.2 9 0 2.2 2.2 0 9-2.2 2.2-9 0-2.2-2.2Z"/><path class="b" transform="translate(420 52) scale(0.7)" d="M0-9 2.2-2.2 9 0 2.2 2.2 0 9-2.2 2.2-9 0-2.2-2.2Z"/></svg></a><div><h2 id="other-title">Other Legal Disclosures</h2>
-<p class="desc">Further legal information and disclosures about NOWORRIES.</p>
-<a class="btn btn-rust " href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/legal-disclosures/">View Disclosures</a></div></div></div></section>
-</main>
-<footer class="site-footer"><div class="container">
-<div class="footer-columns-grid">
-<div><div class="footer-brand-title">NOWORRIES</div><p class="footer-tagline">Your intelligent partner for every Indian celebration.</p></div>
-<ul class="footer-nav-list"><li><a href="https://adhar0226-ship-it.github.io/NoWorries/#hero">Platform</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/#tailored">Solutions</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/#process">Culture</a></li></ul>
-<ul class="footer-nav-list"><li><a href="https://adhar0226-ship-it.github.io/NoWorries/#faq">FAQ</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li></ul>
-<ul class="footer-nav-list"><li><a href="https://adhar0226-ship-it.github.io/NoWorries/contact/">Contact Us</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/privacy-policy/">Privacy Policy</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/terms-and-conditions/">Terms of Service</a></li></ul>
-</div>
-<div class="footer-subnav-section">
-<div><div class="footer-subnav-group-title">Explore NOWORRIES</div><ul class="footer-nav-list"><li><a href="https://adhar0226-ship-it.github.io/NoWorries/#hero">Hero &amp; Overview</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/#problem">Wedding Chaos</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/#peace">Peace &amp; Priority</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/#coordination">Three-Way Coordination</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/#tailored">Tailored Planning</a></li></ul></div>
-<div><div class="footer-subnav-group-title">Join NOWORRIES</div><ul class="footer-nav-list"><li><a href="https://adhar0226-ship-it.github.io/NoWorries/host/">Join as Host</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/guest/">Join as Guest</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/caterer/">Join as Caterer</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/workflow/">How NoWorries Works??</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/qr-code/">QR Access</a></li></ul></div>
-<div><div class="footer-subnav-group-title">Legal &amp; Compliance</div><ul class="footer-nav-list"><li><a href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/privacy-policy/">Privacy Policy</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/terms-and-conditions/">Terms and Conditions</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/refund-policy/">Refund Policy</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/cookie-policy/">Cookie Policy</a></li><li><a href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/legal-disclosures/">Other Legal Disclosures</a></li></ul></div>
-</div>
-<div class="footer-copyright">&copy; 2026 NOWORRIES Inc. All rights reserved. Built with precision for Indian Celebrations.</div>
-</div></footer>
-<script>
-(function(){
-const header=document.getElementById('siteHeader'),btn=document.getElementById('navToggleBtn'),menu=document.getElementById('navDropdownOverlay');
-let last=0;
-function setMenu(open){menu.classList.toggle('open',open);btn.classList.toggle('active',open);btn.setAttribute('aria-expanded',open);if(open)header.classList.remove('header-hidden');}
-btn.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
-document.addEventListener('click',e=>{if(!header.contains(e.target))setMenu(false);});
-window.addEventListener('scroll',()=>{const y=window.scrollY;header.classList.toggle('header-scrolled',y>15);if(Math.abs(y-last)>10){const down=y>last&&y>80;header.classList.toggle('header-hidden',down);if(down)setMenu(false);last=Math.max(y,0);}},{passive:true});
-})();
-</script>
+
+  <!-- Background with parallax -->
+   <div class="site-bg" aria-hidden="true"></div>
+
+  <!-- ==========================================================================
+       FLOATING NAVIGATION BAR (Disappears on scroll down, reappears on scroll up)
+       ========================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-container">
+      
+      <!-- Brand & Logo -->
+      <a href="#hero" class="brand-group" aria-label="NOWORRIES Home">
+        <div class="logo-placeholder-box" title="NOWORRIES Logo Placeholder">
+          <span><img src="https://adhar0226-ship-it.github.io/NoWorries/assets/logo/NoWorries.png" alt="NOWORRIES Logo" class="brand-logo-img"></span>
+        </div>
+        <span class="brand-name">NOWORRIES</span>
+      </a>
+
+
+      <!-- Right Action Items: Sign In, Sign Up & Hamburger -->
+      <div class="nav-actions">
+        <a href="https://adhar0226-ship-it.github.io/NoWorries/onboarding/" class="btn-sign-in" id="navSignIn">Sign In</a>
+        <a href="https://adhar0226-ship-it.github.io/NoWorries/onboarding/" class="btn btn-sign-up-nav" id="navSignUp">Sign Up</a>
+        
+        <!-- Accessible 3-line hamburger menu transforming into an X -->
+        <button class="nav-toggle-btn" id="navToggleBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navDropdownOverlay">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Dropdown Navigation Overlay (Revealed on hamburger click) -->
+    <div class="nav-dropdown-overlay" id="navDropdownOverlay">
+      <div class="nav-dropdown-inner">
+        <div class="nav-auth-mobile">
+          <a href="https://adhar0226-ship-it.github.io/NoWorries/onboarding/" class="btn-sign-in menu-link">Sign In</a>
+          <a href="https://adhar0226-ship-it.github.io/NoWorries/onboarding/" class="btn btn-sign-up-nav menu-link">Sign Up</a>
+        </div>
+        <div>
+          <div class="nav-group-title">Explore Sections</div>
+          <ul class="nav-links-list">
+            <li><a href="#hero" class="menu-link">Home / Hero</a></li>
+            <li><a href="#problem" class="menu-link">The Problem (Chaos)</a></li>
+            <li><a href="#peace" class="menu-link">Bringing Your Peace</a></li>
+            <li><a href="#coordination" class="menu-link">Seamless Coordination</a></li>
+            <li><a href="#tailored" class="menu-link">Tailored Planning</a></li>
+            <li><a href="#process" class="menu-link">Who We Serve</a></li>
+            <li><a href="#testimonials" class="menu-link">Testimonials</a></li>
+            <li><a href="#faq" class="menu-link">Frequently Asked Questions</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="nav-group-title">Portals & Entry</div>
+          <ul class="nav-links-list">
+            <li><a href="https://adhar0226-ship-it.github.io/NoWorries/host/" class="menu-link">Host Portal (Create & Manage)</a></li>
+            <li><a href="https://adhar0226-ship-it.github.io/NoWorries/guest/" class="menu-link">Guest Portal (RSVP & Diet)</a></li>
+            <li><a href="https://adhar0226-ship-it.github.io/NoWorries/caterer/" class="menu-link">Caterer Portal (Kitchen Live)</a></li>
+            <li><a href="https://adhar0226-ship-it.github.io/NoWorries/workflow/" class="menu-link">How NoWorries Works??</a></li>
+            <li><a href="https://adhar0226-ship-it.github.io/NoWorries/qr-code/" class="menu-link">QR Access</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="nav-group-title">Legal & Security</div>
+          <ul class="nav-links-list">
+            <li><a href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/privacy-policy/" class="menu-link">Privacy Policy</a></li>
+            <li><a href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/terms-and-conditions/" class="menu-link">Terms and Conditions</a></li>
+            <li><a href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/refund-policy/" class="menu-link">Refund Policy</a></li>
+            <li><a href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/cookie-policy/" class="menu-link">Cookie Policy</a></li>
+            <li><a href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/legal-disclosures/" class="menu-link">Other Legal Disclosures</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       MAIN PAGE CONTENT (Exact Reference Sequence)
+       ========================================================================== -->
+  <main id="mainContent">
+
+    <!-- 1. HERO / HOME SECTION (Reference: media_1795286421560_69ed4c3a.jpg) -->
+    <section class="hero-section" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          
+          <!-- Left Column: Copy & Role-Specific Actions -->
+          <div class="hero-content-col">
+            <h1 class="hero-headline">Your Celebration, Flawlessly Managed.</h1>
+            <div class="hero-subheadline">Culture. Community. No Worries.</div>
+            <p class="hero-copy">
+              The premier platform for Indian weddings, bringing together hosts, guests, and caterers for stress-free celebration planning.
+            </p>
+
+            <!-- Three Distinct Role Actions as specified in requirements -->
+            <div class="hero-ctas">
+              <div class="hero-ctas">
+              <a href="https://adhar0226-ship-it.github.io/NoWorries/onboarding/" class="btn btn-rust" id="heroJoinBtn">Join Us</a>
+              <a href="https://adhar0226-ship-it.github.io/NoWorries/qr-code/" class="hero-mission-link">QR Access</a>
+            </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Hero Illustration -->
+          <div class="hero-visual-col">
+            <div class="hero-art-container" id="heroImagePlaceholder">
+              <!-- Paste your Hero Bride & Groom image URL into src below: -->
+              <img src="assets/landing_page/reference/b&g.png" alt="Bride & Groom Wedding Illustration" class="landing-fluid-img hero-main-img">
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+<!-- 1.5 Infinite Scrolling Text Marquee. -->
+    <div class="marquee-strip">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item">Smart RSVP Tracking</span>
+          <span class="marquee-item">Accurate Food Counts</span>
+          <span class="marquee-item">Stress-Free Weddings</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. THE PROBLEM (CHAOS) SECTION (Reference: media_1795286421470_9e4e6236.jpg) -->
+    <section class="chaos-section" id="problem">
+      <div class="container">
+        <div class="chaos-grid">
+          
+          <!-- Left Column: Chaos Illustration -->
+          <div class="chaos-visual-col">
+            <div class="chaos-visual-container" id="chaosImagePlaceholder">
+              <!-- Paste your Wedding Chaos image URL into src below: -->
+              <img src="assets/landing_page/reference/chaos.png" alt="The Wedding Chaos Illustration" class="landing-fluid-img chaos-main-img">
+            </div>
+          </div>
+
+          <!-- Right Column: Heading, Description & Bullets -->
+          <div class="chaos-content-col">
+            <h2 class="section-title">The Wedding Chaos is Real.</h2>
+            <p class="section-desc">
+              Managing an Indian wedding means juggling endless moving parts. We're on a mission to replace stress with celebration, turning logistical chaos into effortless coordination.
+            </p>
+
+            <ul class="chaos-bullet-list">
+              <li class="chaos-bullet-item">
+                <span class="chaos-arrow">➤</span>
+                <span>Managing Caterers</span>
+              </li>
+              <li class="chaos-bullet-item">
+                <span class="chaos-arrow">➤</span>
+                <span>Managing Guests</span>
+              </li>
+              <li class="chaos-bullet-item">
+                <span class="chaos-arrow">➤</span>
+                <span>Managing Event Planner</span>
+              </li>
+              <li class="chaos-bullet-item">
+                <span class="chaos-arrow">➤</span>
+                <span>Managing Decorators</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BRINGING BACK YOUR PEACE IS OUR PRIORITY (Reference: media_1795286421438_89d9487a.jpg) -->
+    <section class="peace-section" id="peace">
+      <div class="container">
+        <div class="peace-grid">
+          
+          <!-- Left Column: Title & Mission Button -->
+          <div class="peace-content-col">
+            <h2 class="section-title" style="max-width: 440px;">Bringing Back Your Peace is Our Priority</h2>
+            <a href="https://adhar0226-ship-it.github.io/NoWorries/mission/">
+              <button class="btn btn-rust peace-btn" id="discoverMissionBtn" tabindex="-1">
+              Discover Our Mission
+              </button>
+            </a>
+          </div>
+
+          <!-- Right Column: Peace Illustration -->
+          <div class="peace-visual-col">
+            <div class="peace-visual-container" id="peaceImagePlaceholder">
+              <!-- Paste your Peace & Priority image URL into src below: -->
+              <img src="assets/landing_page/reference/mission.png" alt="Bringing Back Peace Illustration" class="landing-fluid-img peace-main-img">
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SEAMLESS COORDINATION FOR YOUR CELEBRATION (Reference: media_1795286421589_cfe7effa.jpg) -->
+    <section class="coordination-section" id="coordination">
+      <div class="container">
+        
+        <!-- Header -->
+        <div class="coordination-header">
+          <h2 class="section-title">Seamless Coordination For Your Celebration</h2>
+          <div class="section-subtitle-rust">How Hosts, Guests, and Caterers stay in perfect harmony.</div>
+          <p class="section-desc section-desc-center">
+            NOWORRIES brings every side of your wedding into one intuitive platform—replacing endless chats and lost spreadsheets with real-time updates and effortless planning.
+          </p>
+        </div>
+
+        <!-- 3 Role Columns: THE HOST, THE GUEST, THE CATERER -->
+        <div class="coordination-cards-grid">
+          
+          <!-- Column 1: THE HOST -->
+          <div class="coord-card">
+            <div class="coord-img-box">
+              <!-- Paste Host illustration image URL into src below: -->
+              <img src="assets/landing_page/coordination/host.png" alt="The Host Platform Preview" class="coord-card-img">
+            </div>
+            <div class="coord-card-title">THE HOST</div>
+            <ul class="coord-bullet-list">
+              <li class="coord-bullet-item">Custom timeline &amp; event trackers</li>
+              <li class="coord-bullet-item">Instantly coordinate with vendor teams</li>
+              <li class="coord-bullet-item">A single view for budget, guests, and venues</li>
+            </ul>
+          </div>
+
+          <!-- Column 2: THE GUEST -->
+          <div class="coord-card">
+            <div class="coord-img-box">
+              <!-- Paste Guest illustration image URL into src below: -->
+              <img src="assets/landing_page/coordination/guest.png" alt="The Guest Mobile Preview" class="coord-card-img">
+            </div>
+            <div class="coord-card-title">THE GUEST</div>
+            <ul class="coord-bullet-list">
+              <li class="coord-bullet-item">Personal RSVP &amp; dietary selection</li>
+              <li class="coord-bullet-item">Real-time itinerary &amp; event updates</li>
+              <li class="coord-bullet-item">Direct links to lodging and travel details</li>
+            </ul>
+          </div>
+
+          <!-- Column 3: THE CATERER -->
+          <div class="coord-card">
+            <div class="coord-img-box">
+              <!-- Paste Caterer illustration image URL into src below: -->
+              <img src="assets/landing_page/coordination/caterer.png" alt="The Caterer Kitchen Preview" class="coord-card-img">
+            </div>
+            <div class="coord-card-title">THE CATERER</div>
+            <ul class="coord-bullet-list">
+              <li class="coord-bullet-item">Detailed dietary and RSVP counts</li>
+              <li class="coord-bullet-item">Live dashboard for prep schedules</li>
+              <li class="coord-bullet-item">Instant guest allergy notifications</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- Master Timeline / Host Hub Extended Preview Banner -->
+        <div class="host-hub-preview-banner">
+          <!-- Paste Host Hub / Timeline image URL into src below: -->
+          <img src="" alt="Master Timeline & Host Hub Analytics Preview" class="host-hub-banner-img">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. TAILORED PLANNING FOR EVERYONE (Reference: media_1795286421364_95b0ba5c.jpg) -->
+    <section class="tailored-section" id="tailored">
+      <div class="container">
+        
+        <h2 class="section-title section-title-center">Tailored Planning for Everyone.</h2>
+
+        <div class="tailored-grid">
+          
+          <!-- Card 1: For Couples -->
+          <div class="tailored-card">
+            <div class="tailored-icon-box">
+              <!-- <img src="" alt="For Couples" class="tailored-icon-img"> -->
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="12" r="5"></circle><circle cx="15" cy="12" r="5"></circle></svg>
+            </div>
+            <h3 class="tailored-card-title">For Couples</h3>
+            <p class="tailored-card-desc">Full-service journey from "Yes!" to "I do."</p>
+          </div>
+
+          <!-- Card 2: For Families -->
+          <div class="tailored-card">
+            <div class="tailored-icon-box">
+              <!-- <img src="" alt="For Families" class="tailored-icon-img"> -->
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6a3 3 0 0 1 6 0v6"></path></svg>
+            </div>
+            <h3 class="tailored-card-title">For Families</h3>
+            <p class="tailored-card-desc">Coordinating multi-day cultural celebrations &amp; logistics.</p>
+          </div>
+
+          <!-- Card 3: For Guests -->
+          <div class="tailored-card">
+            <div class="tailored-icon-box">
+              <!-- <img src="" alt="For Guests" class="tailored-icon-img"> -->
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            </div>
+            <h3 class="tailored-card-title">For Guests</h3>
+            <p class="tailored-card-desc">Seamless travel, accommodation, and event itineraries.</p>
+          </div>
+
+          <!-- Card 4: For Vendors -->
+          <div class="tailored-card">
+            <div class="tailored-icon-box">
+              <!-- <img src="" alt="For Vendors" class="tailored-icon-img"> -->
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 7h-7L10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"></path></svg>
+            </div>
+            <h3 class="tailored-card-title">For Vendors</h3>
+            <p class="tailored-card-desc">Efficient marketplace &amp; collaborative tools for professionals.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. WHO WE SERVE (Reference: media_1795286421476_83d79cb3.jpg) -->
+    <section class="process-section" id="process">
+      <div class="container">
+        
+        <div style="text-align: center;">
+          <h2 class="section-title">Who We Serve</h2>
+          <div class="section-subtitle-rust">Your Journey to ‘I Do,’ Simplified.</div>
+        </div>
+
+        <div class="process-steps-wrapper">
+          <!-- Connecting dotted line -->
+          <div class="process-connector-line"></div>
+
+          <div class="process-steps-grid">
+            
+            <!-- Step 1 -->
+            <div class="step-item">
+              <div class="step-badge-circle step-badge-sage">
+                <span class="step-number-pill">1</span>
+                <!-- <img src="" alt="Share Your Vision" class="step-badge-img"> -->
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect><path d="m9 14 2 2 4-4"></path></svg>
+              </div>
+              <h3 class="step-title">Share Your Vision</h3>
+              <p class="step-desc">Define your date, guest count, and unique cultural requirements.</p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step-item">
+              <div class="step-badge-circle step-badge-rust">
+                <span class="step-number-pill">2</span>
+                <!-- <img src="" alt="Get Your Custom Plan" class="step-badge-img"> -->
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="m9 16 2 2 4-4"></path></svg>
+              </div>
+              <h3 class="step-title">Get Your Custom Plan</h3>
+              <p class="step-desc">We match you with verified vendors and build a detailed master timeline.</p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step-item">
+              <div class="step-badge-circle step-badge-sage">
+                <span class="step-number-pill">3</span>
+                <!-- <img src="" alt="Enjoy Your Celebration" class="step-badge-img"> -->
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 2 7l10 5 10-5-10-5Z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg>
+              </div>
+              <h3 class="step-title">Enjoy Your Celebration</h3>
+              <p class="step-desc">Relax as we execute the multi-day event flawlessly, on-site.</p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 7. TESTIMONIALS SECTION (In exact sequence as requested) -->
+    <section class="testimonials-section" id="testimonials">
+      <div class="container">
+        
+        <h2 class="section-title section-title-center">Loved by Couples, Families &amp; Caterers</h2>
+        <p class="section-desc section-desc-center">
+          Real stories of peace of mind from Indian weddings hosted across the country.
+        </p>
+
+        <div class="testimonials-grid">
+          
+          <!-- Testimonial 1: Host -->
+          <div class="testimonial-card">
+            <div class="testimonial-quote">
+              "We had 650 guests across Sangeet and Reception with complex Jain, Satvik and regular menus. Having the exact dietary numbers synchronized with our caterer saved us from major food wastage and awkward last-minute shortages."
+            </div>
+            <div class="testimonial-author-box">
+              <!-- <img src="" alt="Aarav & Kavya Sharma" class="author-avatar-img"> -->
+              <div class="author-avatar-placeholder">AK</div>
+              <div>
+                <div class="author-name">Aarav &amp; Kavya Sharma</div>
+                <div class="author-role">Hosts — Udaipur Destination Wedding</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2: Guest -->
+          <div class="testimonial-card">
+            <div class="testimonial-quote">
+              "Entering our four family members' specific dietary requirements on the circular dialer took under two minutes. Having the daily timeline and hotel details directly on my phone made navigating the 3-day wedding effortless."
+            </div>
+            <div class="testimonial-author-box">
+              <!-- <img src="" alt="Rajesh Patel" class="author-avatar-img"> -->
+              <div class="author-avatar-placeholder">RP</div>
+              <div>
+                <div class="author-name">Rajesh Patel</div>
+                <div class="author-role">Attending Guest — Mumbai</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3: Caterer -->
+          <div class="testimonial-card">
+            <div class="testimonial-quote">
+              "As a catering head managing live counters, the real-time preparation status board meant the host family never had to interrupt the kitchen. They could see readiness live on their dashboard with complete peace of mind."
+            </div>
+            <div class="testimonial-author-box">
+              <!-- <img src="" alt="Chef Sanjay Mathur" class="author-avatar-img"> -->
+              <div class="author-avatar-placeholder">SC</div>
+              <div>
+                <div class="author-name">Chef Sanjay Mathur</div>
+                <div class="author-role">Royal Feasts Catering — Jaipur</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 8. FREQUENTLY ASKED QUESTIONS (Reference: media_1795286421404_0db8c369.jpg) -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        
+        <h2 class="section-title section-title-center">Your Questions, Answered</h2>
+
+        <div class="faq-accordion-list" role="region" aria-label="Frequently Asked Questions">
+          
+          <!-- Item 1 (Active by default as in reference) -->
+          <div class="faq-item active">
+            <button class="faq-header" aria-expanded="true">
+              <span>How does pricing work for multi-day events?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="faq-answer-text">
+                Our pricing is modular, designed to scale with your specific needs, whether it's a single-day ceremony or a multi-day extravaganza. We offer transparent packages.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="faq-item">
+            <button class="faq-header" aria-expanded="false">
+              <span>How far in advance should we book the platform?</span>
+              <span class="faq-toggle-icon">−</span>
+            </button>
+            <div class="faq-body">
+              <p class="faq-answer-text">
+                We recommend onboarding NOWORRIES 3 to 6 months prior to your celebration. This gives your guests ample time to RSVP, submit dietary restrictions, and lock in accommodation headcounts before the kitchen preparation cut-offs.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="faq-item">
+            <button class="faq-header" aria-expanded="false">
+              <span>Can you help us find vendors within a specific cultural niche?</span>
+              <span class="faq-toggle-icon">−</span>
+            </button>
+            <div class="faq-body">
+              <p class="faq-answer-text">
+                Yes. NOWORRIES accommodates regional and community traditions across North, South, East, and West Indian rituals—connecting you with verified cultural specialists and caterers trained in strict Jain, Satvik, and regional cuisine requirements.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="faq-item">
+            <button class="faq-header" aria-expanded="false">
+              <span>How does NOWORRIES handle last-minute changes?</span>
+              <span class="faq-toggle-icon">−</span>
+            </button>
+            <div class="faq-body">
+              <p class="faq-answer-text">
+                Guest counts and dietary allocations synchronize directly with caterer and host dashboards in real time. For kitchen planning sanity, food preferences lock 48 hours prior to the ceremony based on the venue's local timezone.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="faq-item">
+            <button class="faq-header" aria-expanded="false">
+              <span>Is the platform suitable for destination weddings in India?</span>
+              <span class="faq-toggle-icon">−</span>
+            </button>
+            <div class="faq-body">
+              <p class="faq-answer-text">
+                Absolutely. NOWORRIES was designed from the ground up for multi-event destination celebrations. It manages hotel room allotments, travel arrival windows, and multi-venue itineraries in one central hub.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 9. FINAL CTA BANNER & FOOTER (Reference: media_1795286421424_d008bfcd.jpg) -->
+    <section class="cta-banner-section">
+      <div class="container">
+        
+        <div class="cta-banner-card">
+          <h2 class="cta-banner-title">Ready to Enjoy Your Wedding Journey?</h2>
+          <a href="https://adhar0226-ship-it.github.io/NoWorries/onboarding/">
+            <button class="btn btn-rust cta-banner-btn" id="startPlanningTodayBtn" tabindex="-1">
+            Start Planning Today
+            </button>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      
+      <!-- Four Primary Columns as per Reference Design -->
+      <div class="footer-columns-grid">
+        
+        <!-- Column 1: Brand & Tagline -->
+        <div>
+          <a href="#hero" class="brand-group" aria-label="NOWORRIES Home">
+            <div class="logo-placeholder-box" title="NOWORRIES Logo Placeholder">
+              <span><img src="https://adhar0226-ship-it.github.io/NoWorries/assets/logo/NoWorries.png" alt="NOWORRIES Logo" class="brand-logo-img"></span>
+            </div>
+            <span class="footer-brand-title">NOWORRIES</span>
+          </a>
+          <p class="footer-tagline">
+            Your intelligent partner for every Indian celebration.
+          </p>
+        </div>
+
+        <!-- Column 2: Platform Links -->
+        <div>
+          <ul class="footer-nav-list">
+            <li><a href="#hero">Platform</a></li>
+            <li><a href="#tailored">Solutions</a></li>
+            <li><a href="#process">Culture</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Company Links -->
+        <div>
+          <ul class="footer-nav-list">
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact, Legal & WhatsApp -->
+        <div>
+          <ul class="footer-nav-list">
+            <li><a href="https://adhar0226-ship-it.github.io/NoWorries/contact/">Contact Us</a></li>
+            <li><a href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/terms-and-conditions/">Terms of Service</a></li>
+            <li>
+              <a href="#" class="whatsapp-support-link" aria-label="Chat with Us on WhatsApp">
+                Need Help? <span>Chat with Us on WhatsApp</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.969.584 1.777.914 2.782.915 3.179 0 5.765-2.587 5.767-5.766 0-3.18-2.586-5.771-5.758-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.112.551 4.095 1.516 5.823l-1.616 5.908 6.079-1.595c1.667.909 3.57 1.424 5.597 1.424 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Extended Group Links required by requirements -->
+      <div class="footer-subnav-section">
+        <div>
+          <div class="footer-subnav-group-title">Explore NOWORRIES</div>
+          <ul class="footer-nav-list">
+            <li><a href="#hero">Hero &amp; Overview</a></li>
+            <li><a href="#problem">Wedding Chaos</a></li>
+            <li><a href="#peace">Peace &amp; Priority</a></li>
+            <li><a href="#coordination">Three-Way Coordination</a></li>
+            <li><a href="#tailored">Tailored Planning</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-subnav-group-title">Join NOWORRIES</div>
+          <ul class="footer-nav-list">
+            <li><a href="https://adhar0226-ship-it.github.io/NoWorries/host/">Join as Host</a></li>
+            <li><a href="https://adhar0226-ship-it.github.io/NoWorries/guest/">Join as Guest</a></li>
+            <li><a href="https://adhar0226-ship-it.github.io/NoWorries/caterer/">Join as Caterer</a></li>
+            <li><a href="https://adhar0226-ship-it.github.io/NoWorries/workflow/">How NoWorries Works??</a></li>
+            <li><a href="https://adhar0226-ship-it.github.io/NoWorries/qr-code/" class="menu-link">QR Access</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-subnav-group-title">Legal &amp; Compliance</div>
+          <ul class="footer-nav-list">
+            <li><a href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/privacy-policy/" class="menu-link">Privacy Policy</a></li>
+            <li><a href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/terms-and-conditions/" class="menu-link">Terms and Conditions</a></li>
+            <li><a href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/refund-policy/" class="menu-link">Refund Policy</a></li>
+            <li><a href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/cookie-policy/" class="menu-link">Cookie Policy</a></li>
+            <li><a href="https://adhar0226-ship-it.github.io/NoWorries/noworries-legal-pages/legal-disclosures/" class="menu-link">Other Legal Disclosures</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Social Media Icons & Copyright -->
+      <div class="footer-bottom-bar">
+        <div class="social-links-row">
+          <!-- Instagram -->
+          <a href="#" class="social-icon-link" aria-label="Instagram">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </a>
+          <!-- LinkedIn -->
+          <a href="#" class="social-icon-link" aria-label="LinkedIn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+          </a>
+          <!-- Facebook -->
+          <a href="#" class="social-icon-link" aria-label="Facebook">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+          </a>
+        </div>
+        <div class="footer-copyright">
+          &copy; 2026 NOWORRIES Inc. All rights reserved. Built with precision for Indian Celebrations.
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       VANILLA JAVASCRIPT (Smart Floating Navbar, FAQ Accordion, Dropdown & Smooth Navigation)
+       ========================================================================== -->
+  <script>
+    (function() {
+      'use strict';
+
+      // 1. SMART FLOATING NAVBAR BEHAVIOR
+      // Initially visible -> scrolls down: hides upwards -> scrolls up: immediately reappears from top
+      let lastScrollTop = 0;
+      const header = document.getElementById('siteHeader');
+      const scrollThreshold = 10;
+
+      window.addEventListener('scroll', function() {
+        const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+        
+        // Add subtle shadow when not at the very top
+        if (currentScroll > 15) {
+          header.classList.add('header-scrolled');
+        } else {
+          header.classList.remove('header-scrolled');
+        }
+
+        // Only trigger hide/reveal if past initial scroll
+        if (Math.abs(currentScroll - lastScrollTop) > scrollThreshold) {
+          if (currentScroll > lastScrollTop && currentScroll > 80) {
+            // Scrolling down -> hide navbar
+            header.classList.add('header-hidden');
+            closeDropdownMenu(); // Close menu if open when scrolling down
+          } else {
+            // Scrolling up -> reveal navbar
+            header.classList.remove('header-hidden');
+          }
+          lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+        }
+      }, { passive: true });
+
+      // 2. ACCESSIBLE HAMBURGER DROPDOWN MENU
+      const toggleBtn = document.getElementById('navToggleBtn');
+      const dropdownOverlay = document.getElementById('navDropdownOverlay');
+      const menuLinks = document.querySelectorAll('.menu-link');
+
+      function toggleDropdownMenu() {
+        const isOpen = dropdownOverlay.classList.contains('open');
+        if (isOpen) {
+          closeDropdownMenu();
+        } else {
+          openDropdownMenu();
+        }
+      }
+
+      function openDropdownMenu() {
+        dropdownOverlay.classList.add('open');
+        toggleBtn.classList.add('active');
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        header.classList.remove('header-hidden');
+      }
+
+      function closeDropdownMenu() {
+        dropdownOverlay.classList.remove('open');
+        toggleBtn.classList.remove('active');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      toggleBtn.addEventListener('click', toggleDropdownMenu);
+
+      // Close menu on link click
+      menuLinks.forEach(function(link) {
+        link.addEventListener('click', function() {
+          closeDropdownMenu();
+        });
+      });
+
+      // Close menu on ESC key
+      document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape' && dropdownOverlay.classList.contains('open')) {
+          closeDropdownMenu();
+        }
+      });
+
+      // Close menu when clicking outside
+      document.addEventListener('click', function(event) {
+        if (!header.contains(event.target) && dropdownOverlay.classList.contains('open')) {
+          closeDropdownMenu();
+        }
+      });
+
+      // 3. FAQ ACCORDION INTERACTION
+      const faqHeaders = document.querySelectorAll('.faq-header');
+
+      faqHeaders.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          const item = this.parentElement;
+          const isActive = item.classList.contains('active');
+          const toggleIcon = this.querySelector('.faq-toggle-icon');
+
+          // Close other FAQ items for a clean accordion flow
+          document.querySelectorAll('.faq-item').forEach(function(otherItem) {
+            otherItem.classList.remove('active');
+            const otherBtn = otherItem.querySelector('.faq-header');
+            const otherIcon = otherItem.querySelector('.faq-toggle-icon');
+            if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+            if (otherIcon) otherIcon.textContent = '−';
+          });
+
+          // Toggle current item
+          if (!isActive) {
+            item.classList.add('active');
+            this.setAttribute('aria-expanded', 'true');
+            if (toggleIcon) toggleIcon.textContent = '+';
+          } else {
+            item.classList.remove('active');
+            this.setAttribute('aria-expanded', 'false');
+            if (toggleIcon) toggleIcon.textContent = '−';
+          }
+        });
+      });
+
+      // 4. SMOOTH SCROLL FOR ALL ANCHOR LINKS
+      document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+        anchor.addEventListener('click', function(e) {
+          const targetId = this.getAttribute('href');
+          if (targetId && targetId !== '#') {
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+              e.preventDefault();
+              const headerOffset = 80;
+              const elementPosition = targetElement.getBoundingClientRect().top;
+              const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+              window.scrollTo({
+                top: offsetPosition,
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+              });
+            }
+          }
+        });
+      });
+
+      // Infinite Scrolling Text Marquee.
+      const marqueeTrack = document.querySelector('.marquee-track');
+      if (marqueeTrack) {
+        const marqueeGroup = marqueeTrack.querySelector('.marquee-group');
+        marqueeGroup.innerHTML = marqueeGroup.innerHTML.repeat(10); // fills the width even with 1 phrase
+        marqueeTrack.appendChild(marqueeGroup.cloneNode(true));     // seamless loop
+        marqueeTrack.style.animationDuration = (marqueeGroup.children.length * 4) + 's'; // higher = slower
+      }
+
+      // Background with parallax
+      const siteBg = document.querySelector('.site-bg');
+      if (siteBg) {
+        let targetX = 0, targetY = 0, currentX = 0, currentY = 0, bgFrame = null;
+
+        function moveBg() {
+          currentX += (targetX - currentX) * 0.05;
+          currentY += (targetY - currentY) * 0.05;
+          siteBg.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+          const moving = Math.abs(targetX - currentX) > 0.1 || Math.abs(targetY - currentY) > 0.1;
+          bgFrame = moving ? requestAnimationFrame(moveBg) : null;
+        }
+
+        window.addEventListener('pointermove', function(e) {
+          if (e.pointerType !== 'mouse') return;
+          targetX = (0.5 - e.clientX / window.innerWidth) * 36;  // max ±18px, opposite to cursor
+          targetY = (0.5 - e.clientY / window.innerHeight) * 36;
+          if (!bgFrame) bgFrame = requestAnimationFrame(moveBg);
+        }, { passive: true });
+      }
+
+      // 5. CONSOLE VERIFICATION & READINESS LOG
+      console.log('NOWORRIES Landing Page initialized with visual fidelity and responsive architecture.');
+    })();
+  </script>
 </body>
 </html>
