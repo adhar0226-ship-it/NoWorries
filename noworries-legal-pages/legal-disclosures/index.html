@@ -4,57 +4,289 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Other Legal Disclosures — NOWORRIES</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#FAF7F2;--ink:#1E1B18;--muted:#5F5953;--rust:#BF4F16;--line:#E8E2D8;--sage:#E2ECE5;--blue:#2D68C4;--display:'Playfair Display',Georgia,serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--cream);color:var(--ink);font:16px/1.7 'Plus Jakarta Sans',system-ui,sans-serif;overflow-wrap:break-word}
-a{color:var(--rust)}
-header{position:sticky;top:0;z-index:10;background:rgba(250,247,242,.96);border-bottom:1px solid var(--line);padding:18px 32px}
-.brand-group{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
-.logo-placeholder-box{width:38px;height:38px;border-radius:6px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem}
-.brand-name{font:700 1.55rem var(--display);letter-spacing:.04em}
-.hero{background:var(--sage);padding:56px 24px;text-align:center}
-h1{font:700 clamp(2rem,5vw,3.1rem)/1.15 var(--display);margin-bottom:12px}
-.hero p{color:var(--muted);max-width:640px;margin:0 auto}
-.wrap{max-width:1100px;margin:0 auto;padding:48px 24px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px}
-nav{align-self:start;position:sticky;top:100px;font-size:.92rem}
-nav b{display:block;color:var(--rust);margin-bottom:8px}
-nav a{display:block;color:var(--muted);text-decoration:none;padding:4px 0}
-nav a:hover{color:var(--rust)}
-article{background:#fff;border:1px solid var(--line);border-radius:12px;padding:36px}
-section{scroll-margin-top:96px;margin-bottom:34px}
-h2{font:700 1.45rem/1.3 var(--display);margin-bottom:10px}
-p,ul{margin-bottom:12px}
-ul{padding-left:20px}
-mark{background:#FBF1DC;padding:0 4px;border-radius:3px}
-footer{text-align:center;color:var(--muted);font-size:.85rem;padding:28px;border-top:1px solid var(--line)}
-@media(max-width:820px){header{padding:14px 18px}.wrap{grid-template-columns:1fr;gap:24px;padding:28px 16px}nav{position:static}article{padding:24px 18px}}
+:root{
+  --paper:#FDFDFC;--mist:rgba(233,240,237,.72);--ink:#10211F;--muted:#52625F;
+  --peacock:#12524C;--peacock-deep:#0B3532;--night:#071F1D;--brass:#B89660;--brass-ink:#7A5D2B;
+  --champagne:#E5CFA4;--line:#DCE3E0;--line-strong:#BCC9C5;--on-dark:#EEF3F1;--on-dark-muted:#A9BDB8;
+  --font-display:'Marcellus','Cormorant Garamond',Georgia,serif;
+  --font-body:'Hanken Grotesk',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --gutter:clamp(20px,4vw,40px);--radius:4px;--nav-height:72px;--max-width:1200px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+a{color:inherit;text-decoration:none;transition:color .2s var(--ease)}
+ul{list-style:none}
+svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+::selection{background:var(--champagne);color:var(--night)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.container{max-width:calc(var(--max-width) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter)}
+
+/* Header */
+.site-header{position:fixed;inset:0 0 auto 0;height:var(--nav-height);background:rgba(253,253,252,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;z-index:1000;transition:transform .4s var(--ease),border-color .25s,box-shadow .25s}
+.site-header.header-hidden{transform:translateY(-100%)}
+.site-header.header-hidden:focus-within{transform:none}
+.site-header.header-scrolled{border-bottom-color:var(--line);box-shadow:0 10px 30px -22px rgba(7,31,29,.45)}
+.site-header .container{display:flex;align-items:center;height:100%}
+.brand-group{display:flex;align-items:center;gap:12px}
+.logo-placeholder-box{width:40px;height:40px;border-radius:6px;overflow:hidden;flex-shrink:0}
+.logo-placeholder-box img{display:block;width:100%;height:100%;object-fit:cover}
+.brand-name{font-family:var(--font-display);font-size:1.28rem;letter-spacing:.09em;line-height:1}
+
+/* Hero */
+.hero{padding:calc(var(--nav-height) + clamp(24px,4vw,48px)) 0 clamp(40px,5vw,64px);background:var(--mist)}
+.hero .container{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:clamp(32px,4vw,56px)}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(2.15rem,1.15rem + 2.65vw,3.6rem);line-height:1.08;letter-spacing:-.015em;margin-bottom:24px;max-width:13ch;text-wrap:balance}
+.hero-copy{font-size:1.0625rem;line-height:1.7;color:var(--muted);max-width:44ch;margin-bottom:28px}
+.hero-updated{display:flex;align-items:center;gap:14px;color:var(--brass-ink);font-weight:500}
+.hero-updated::before{content:'';width:40px;height:1px;background:var(--brass);flex-shrink:0}
+.hero-art{width:100%;max-width:560px;height:auto;justify-self:center;color:var(--peacock)}
+.hero-art .brass{stroke:var(--brass)}
+.hero-art .paper{fill:var(--paper)}
+.hero-art .champagne{fill:var(--champagne)}
+.hero-art .solid{fill:var(--peacock);stroke:var(--peacock)}
+
+/* Toran divider */
+.toran{height:22px;background:var(--night);color:var(--brass)}
+.toran svg{width:100%;height:100%}
+
+/* Layout */
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(32px,6vw,96px);padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(64px,8vw,112px)}
+.toc{align-self:start;position:sticky;top:32px;max-height:calc(100vh - 48px);overflow-y:auto;padding:4px}
+.toc-title{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:1.05rem;padding-bottom:10px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.toc-title svg{width:20px;height:20px;color:var(--brass)}
+.toc a{display:flex;align-items:center;gap:10px;min-height:38px;font-size:.9375rem;color:var(--muted)}
+.toc a::before{content:'';width:0;height:1px;background:var(--brass);margin-right:-10px;flex-shrink:0;transition:width .22s var(--ease),margin .22s var(--ease)}
+.toc a:hover,.toc a:focus-visible{color:var(--ink)}
+.toc a:hover::before,.toc a:focus-visible::before{width:14px;margin-right:0}
+
+/* Sections */
+.legal-section{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:24px;align-content:start;scroll-margin-top:96px;padding:40px 0 48px;border-top:1px solid var(--line-strong)}
+.legal-section:first-child{border-top-color:var(--ink)}
+.icon-box{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--brass);border-radius:22px 22px var(--radius) var(--radius);color:var(--peacock);transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s}
+.icon-box svg{width:22px;height:22px;stroke-width:1.5}
+.legal-section:hover .icon-box{background:var(--peacock);border-color:var(--peacock);color:var(--champagne)}
+h2{position:relative;font-family:var(--font-display);font-weight:400;font-size:clamp(1.45rem,1.2rem + .8vw,1.85rem);line-height:1.3;padding:4px 0 14px;margin-bottom:20px;border-bottom:1px solid var(--line);text-wrap:balance}
+h2::after{content:'';position:absolute;left:0;bottom:-1px;width:40px;height:2px;background:var(--brass);transition:width .5s var(--ease)}
+.legal-section:hover h2::after{width:100%}
+.legal-section p{color:var(--muted);max-width:68ch;line-height:1.75;text-wrap:pretty}
+.legal-section p + p{margin-top:14px}
+.legal-section b{color:var(--ink);font-weight:600}
+mark{background:none;color:var(--brass-ink);font-weight:600;border-bottom:1px dashed var(--brass)}
+
+.detail-list li{padding:13px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.detail-list li:first-child{padding-top:0}
+.detail-list li:last-child{border-bottom:0;padding-bottom:0}
+
+.ruled-list li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line-strong);color:var(--muted);line-height:1.7}
+.ruled-list li:last-child{padding-bottom:0}
+.ruled-list svg{width:28px;height:28px;margin-top:1px;color:var(--peacock);stroke-width:1.5}
+
+/* Grievance panel */
+.grievance-panel{padding:28px;background:var(--peacock-deep);border-radius:var(--radius);color:var(--on-dark)}
+.grievance-panel .detail-list li{color:var(--on-dark-muted);border-color:rgba(229,207,164,.22)}
+.grievance-panel mark{color:var(--champagne)}
+.legal-section .note{margin-top:22px}
+
+.end-mark{width:160px;height:40px;margin:8px auto 0;color:var(--brass);stroke-width:1.2}
+
+/* Footer */
+footer{background:var(--night);color:var(--on-dark-muted);text-align:center;padding:40px var(--gutter) 32px;font-size:.8125rem}
+footer svg{width:56px;height:32px;margin:0 auto 14px;color:var(--champagne);stroke-width:1.3}
+
+@media(max-width:960px){
+  .hero .container,.wrap{grid-template-columns:minmax(0,1fr)}
+  .hero .container{gap:36px}
+  .hero-art{max-width:460px}
+  .wrap{gap:36px}
+  .toc{position:static;max-height:none;overflow:visible;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+  .toc-title{grid-column:1/-1}
+}
+@media(max-width:640px){
+  :root{--nav-height:64px}
+  body{font-size:.9688rem}
+  .logo-placeholder-box{width:36px;height:36px}
+  .brand-name{font-size:1.12rem}
+  .toc{grid-template-columns:1fr}
+  .legal-section{display:block;padding:32px 0 36px}
+  .icon-box{margin-bottom:14px}
+  .grievance-panel{padding:22px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+}
 </style>
 </head>
 <body>
-<header><a href="https://adhar0226-ship-it.github.io/NoWorries/" class="brand-group" aria-label="NOWORRIES Home"><span class="logo-placeholder-box">NW</span><span class="brand-name">NOWORRIES</span></a></header>
-<div class="hero"><h1>Other Legal Disclosures</h1><p>Business details, disclaimers and how to report a concern.</p><p>Last updated: 27 November 2026</p></div>
-<main class="wrap">
-<nav aria-label="On this page"><b>On this page</b>
-<a href="#business">1. Business details</a><a href="#role">2. Our role</a><a href="#disclaim">3. Disclaimers</a><a href="#ip">4. Intellectual property</a><a href="#third">5. Third-party services</a><a href="#report">6. Reporting concerns</a><a href="#grievance">7. Grievance redressal</a>
-</nav>
-<article>
-<section id="business"><h2>1. Business details</h2><p>Legal name: <mark>[LEGAL ENTITY NAME]</mark><br>Business type and registration number: <mark>[DETAILS]</mark><br>GSTIN, if registered: <mark>[GSTIN OR "NOT REGISTERED"]</mark><br>Address: <mark>[REGISTERED ADDRESS]</mark><br>Email: <mark>[SUPPORT EMAIL]</mark><br>Phone: <mark>[PHONE]</mark></p></section>
-<section id="role"><h2>2. Our role</h2><p>NOWORRIES provides software for wedding coordination. We do not cook or serve food, provide accommodation or act as an agent of any Host, Guest, Caterer or vendor. A listing or mention on the platform is not an endorsement or guarantee.</p></section>
-<section id="disclaim"><h2>3. Disclaimers</h2>
-<ul>
-<li><b>Food and allergies:</b> dietary labels and counts rely on user input. They are not a certification that food is allergen-free, Jain, Satvik, vegan or otherwise suitable. Confirm directly with the caterer.</li>
-<li><b>Live updates:</b> status and counts may be delayed by network or provider issues.</li>
-<li><b>General information:</b> website content is not legal, medical or nutritional advice.</li>
-</ul></section>
-<section id="ip"><h2>4. Intellectual property</h2><p>The NOWORRIES name, design, text and software belong to us or our licensors. Photos and content uploaded by users remain with their owners. Other product names belong to their respective owners.</p></section>
-<section id="third"><h2>5. Third-party services</h2><p>The platform relies on Google Firebase, Google Fonts, Render and GitHub Pages. Links to other websites or apps are provided for convenience; we are not responsible for their content or practices.</p></section>
-<section id="report"><h2>6. Reporting concerns</h2><p>To report unlawful content, copyright infringement, impersonation or a security vulnerability, email <mark>[SUPPORT EMAIL]</mark> with the page or event concerned, a description and your contact details. For security reports, do not access other people's data or disrupt the service.</p></section>
-<section id="grievance"><h2>7. Grievance redressal</h2><p>Grievance Officer: <mark>[NAME]</mark><br>Email: <mark>[GRIEVANCE EMAIL]</mark><br>Phone: <mark>[PHONE]</mark></p><p>We aim to acknowledge complaints within 48 hours and resolve them within one month, or sooner where the law requires. Consumers may also contact the National Consumer Helpline (1915).</p></section>
-</article>
+
+<header class="site-header" id="siteHeader">
+  <div class="container">
+    <a href="https://adhar0226-ship-it.github.io/NoWorries/" class="brand-group" aria-label="NOWORRIES Home">
+      <span class="logo-placeholder-box"><img src="https://adhar0226-ship-it.github.io/NoWorries/assets/logo/NoWorries.png" alt="NOWORRIES Logo"></span>
+      <span class="brand-name">NOWORRIES</span>
+    </a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="container">
+    <div>
+      <h1>Other Legal Disclosures</h1>
+      <p class="hero-copy">Business details, disclaimers and how to report a concern.</p>
+      <p class="hero-updated">Last updated: 27 November 2026</p>
+    </div>
+    <svg class="hero-art" viewBox="0 0 480 400" stroke-width="1.6" aria-hidden="true">
+      <!-- mandap arch -->
+      <path class="paper" d="M80 368V190C80 100 170 82 240 28c70 54 160 72 160 162v178z"/>
+      <path class="brass" d="M94 368V193c0-77 79-97 146-147 67 50 146 70 146 147v175"/>
+      <path d="M40 368h400M60 382h360"/>
+      <circle class="champagne" cx="240" cy="28" r="7"/>
+      <!-- document -->
+      <path class="paper" d="M162 122h122l36 36v176H162z"/>
+      <path d="M284 122v36h36M186 168h66M186 196h110M186 218h110M186 240h84M186 274h56M186 296h40"/>
+      <path class="brass" d="M186 180h40"/>
+      <!-- seal -->
+      <path class="solid" d="M294 316l-12 40 20-10 14 16 4-42z"/>
+      <circle class="solid" cx="310" cy="294" r="34"/>
+      <circle class="brass" cx="310" cy="294" r="26"/>
+      <path d="M298 295l9 9 17-19" style="stroke:var(--champagne)" stroke-width="3"/>
+      <!-- balance scales -->
+      <g>
+        <path d="M122 226v142M100 368h44M88 238h68"/>
+        <path class="brass" d="M88 238l-18 44M88 238l18 44M156 238l-18 44M156 238l18 44"/>
+        <path class="champagne" d="M68 282h40c-4 22-36 22-40 0zM136 282h40c-4 22-36 22-40 0z"/>
+        <circle class="champagne" cx="122" cy="224" r="6"/>
+      </g>
+      <!-- diya -->
+      <path class="champagne" d="M362 346h48c-4 24-44 24-48 0z"/>
+      <path class="brass" d="M386 338c-10-8-6-18 0-28 6 10 10 20 0 28z"/>
+      <!-- sparkles -->
+      <path class="brass" d="M44 116v20M34 126h20M436 96v24M424 108h24M424 224v12M418 230h12"/>
+    </svg>
+  </div>
+</div>
+
+<div class="toran" aria-hidden="true">
+  <svg stroke-width="1">
+    <defs>
+      <pattern id="toran" width="48" height="22" patternUnits="userSpaceOnUse">
+        <path d="M0 3q24 20 48 0"/><circle cx="24" cy="16" r="2.5"/><path d="M0 3v7"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#toran)" stroke="none"/>
+  </svg>
+</div>
+
+<main class="container wrap">
+  <nav class="toc" aria-label="On this page">
+    <b class="toc-title"><svg viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path d="M5 21V10c0-4 4-5 7-7 3 2 7 3 7 7v11zM9 12h6M9 16h6"/></svg>On this page</b>
+    <a href="#business">1. Business details</a>
+    <a href="#role">2. Our role</a>
+    <a href="#disclaim">3. Disclaimers</a>
+    <a href="#ip">4. Intellectual property</a>
+    <a href="#third">5. Third-party services</a>
+    <a href="#report">6. Reporting concerns</a>
+    <a href="#grievance">7. Grievance redressal</a>
+  </nav>
+
+  <article>
+    <section class="legal-section" id="business">
+      <div class="icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-5a2 2 0 0 1 4 0v5M9 11h.01M15 11h.01"/></svg></div>
+      <div>
+        <h2>1. Business details</h2>
+        <ul class="detail-list">
+          <li>Legal name: <mark>[LEGAL ENTITY NAME]</mark></li>
+          <li>Business type and registration number: <mark>[DETAILS]</mark></li>
+          <li>GSTIN, if registered: <mark>[GSTIN OR "NOT REGISTERED"]</mark></li>
+          <li>Address: <mark>[REGISTERED ADDRESS]</mark></li>
+          <li>Email: <mark>[SUPPORT EMAIL]</mark></li>
+          <li>Phone: <mark>[PHONE]</mark></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="legal-section" id="role">
+      <div class="icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M11 7.5l-5 8M13 7.5l5 8M7.5 18h9"/></svg></div>
+      <div>
+        <h2>2. Our role</h2>
+        <p>NOWORRIES provides software for wedding coordination. We do not cook or serve food, provide accommodation or act as an agent of any Host, Guest, Caterer or vendor. A listing or mention on the platform is not an endorsement or guarantee.</p>
+      </div>
+    </section>
+
+    <section class="legal-section" id="disclaim">
+      <div class="icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v5c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10V6zM12 8v5M12 16.5h.01"/></svg></div>
+      <div>
+        <h2>3. Disclaimers</h2>
+        <ul class="ruled-list">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18c0 5-4 8-9 8s-9-3-9-8zM9 22h6M12 9c0-4 3-6 7-6 0 4-3 6-7 6zM12 9c0-2-2-4-5-4 0 2 2 4 5 4z"/></svg><span><b>Food and allergies:</b> dietary labels and counts rely on user input. They are not a certification that food is allergen-free, Jain, Satvik, vegan or otherwise suitable. Confirm directly with the caterer.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg><span><b>Live updates:</b> status and counts may be delayed by network or provider issues.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14"/></svg><span><b>General information:</b> website content is not legal, medical or nutritional advice.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="legal-section" id="ip">
+      <div class="icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.500a4 4 0 1 0 0 5"/></svg></div>
+      <div>
+        <h2>4. Intellectual property</h2>
+        <p>The NOWORRIES name, design, text and software belong to us or our licensors. Photos and content uploaded by users remain with their owners. Other product names belong to their respective owners.</p>
+      </div>
+    </section>
+
+    <section class="legal-section" id="third">
+      <div class="icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.700-5.700L11.500 7.500M14 10a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.700 5.700l1.800-1.700"/></svg></div>
+      <div>
+        <h2>5. Third-party services</h2>
+        <p>The platform relies on Google Firebase, Google Fonts, Render and GitHub Pages. Links to other websites or apps are provided for convenience; we are not responsible for their content or practices.</p>
+      </div>
+    </section>
+
+    <section class="legal-section" id="report">
+      <div class="icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V3M5 4c5-3 9 3 14 0v10c-5 3-9-3-14 0"/></svg></div>
+      <div>
+        <h2>6. Reporting concerns</h2>
+        <p>To report unlawful content, copyright infringement, impersonation or a security vulnerability, email <mark>[SUPPORT EMAIL]</mark> with the page or event concerned, a description and your contact details. For security reports, do not access other people's data or disrupt the service.</p>
+      </div>
+    </section>
+
+    <section class="legal-section" id="grievance">
+      <div class="icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H6a2 2 0 0 1-2-2zM20 14h-3v5h1a2 2 0 0 0 2-2zM18 19c0 2-2 2.500-5 2.500"/></svg></div>
+      <div>
+        <h2>7. Grievance redressal</h2>
+        <div class="grievance-panel">
+          <ul class="detail-list">
+            <li>Grievance Officer: <mark>[NAME]</mark></li>
+            <li>Email: <mark>[GRIEVANCE EMAIL]</mark></li>
+            <li>Phone: <mark>[PHONE]</mark></li>
+          </ul>
+        </div>
+        <p class="note">We aim to acknowledge complaints within 48 hours and resolve them within one month, or sooner where the law requires. Consumers may also contact the National Consumer Helpline (1915).</p>
+      </div>
+    </section>
+
+    <svg class="end-mark" viewBox="0 0 160 40" aria-hidden="true"><path d="M0 24h54M106 24h54M80 8c8 8 8 18 0 24-8-6-8-16 0-24zM80 32c-2-10-10-15-20-14 2 10 10 15 20 14zM80 32c2-10 10-15 20-14-2 10-10 15-20 14z"/></svg>
+  </article>
 </main>
-<footer>© 2026 NOWORRIES. All rights reserved.</footer>
+
+<footer>
+  <svg viewBox="0 0 56 32" aria-hidden="true"><path d="M6 30V20C6 10 20 9 28 2c8 7 22 8 22 18v10M16 30v-8c0-5 7-6 12-10 5 4 12 5 12 10v8M0 30h56"/></svg>
+  <p>© 2026 NOWORRIES. All rights reserved.</p>
+</footer>
+
+<script>
+(function(){
+  var h=document.getElementById('siteHeader'),last=window.scrollY;
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY;
+    h.classList.toggle('header-scrolled',y>8);
+    h.classList.toggle('header-hidden',y>last&&y>120);
+    last=y;
+  },{passive:true});
+})();
+</script>
 </body>
 </html>
